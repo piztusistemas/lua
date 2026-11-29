@@ -73,6 +73,29 @@ caché do navegador (IndexedDB), así que só se baixa unha vez.
 Condición: facer un paquete de datos propio (ferramenta `texlyre-busytex-build`) con
 `babel-galician` dentro. Sen iso, o peso fai inviable a web.
 
+### Fase 2: paquete á medida e ficheiros baixo demanda (2026-11-29, en curso)
+
+- [x] Paquete propio por cartafoles usados (`texlive-lua`): 122 MB en LZ4. Demasiado: `cm-super` ocupa 57 MB.
+- [x] Os `.data` de BusyTeX van en bloques LZ4 de 2048 bytes e os `start/end` refírense aos datos
+  descomprimidos. Hai que descomprimir e volver comprimir co MiniLZ4 de `busytex.js`. Comprobado:
+  `texlive-lua` compila o cronograma no navegador e leva o galego dentro.
+- [x] **Ficheiros baixo demanda**: BusyTeX pide `GET <endpoint>/<formato kpathsea>/<nome>` (XHR
+  síncrono; un 404 é «non existe»). Pódeo servir un cartafol estático. Paquete base `texlive-infra`
+  (configuración, formatos, mapas e ICU): 28,8 MB en LZ4.
+- [x] Resultado con `texlive-infra` + remoto: **32 de 38** documentos OK (os 13 pdflatex e 12 de 13
+  xelatex, incluída química con mhchem/chemfig, e 7 de 11 lualatex, incluídas as actas IES).
+- Trampas atopadas: kpathsea pide letras e Lua **sen extensión** (`cmr10`, `ltluatex`); os módulos Lua con
+  punto chegan como `pgfplots.binary` (→ `pgfplots/binary.lua`); mhchem e chemfig non veñen en
+  BusyTeX, así que se toman do TeX Live 2026 local; nunca servir `latex-dev`.
+- [ ] Pendente: 5 lualatex fallan pedindo letras `3_cmsy10`, `3_cmmi8`… (nome con prefixo de formato
+  que pide luaotfload) e `v-xelatex-esforzo` falla sen mensaxe.
+- [ ] Pendente: xerar o cartafol estático `tl/` (script `xerar_tl_estatico.py` escrito, sen executar)
+  e medir a primeira carga real (bytes transferidos por documento).
+
+As ferramentas están no scratchpad da sesión (`ferramentas/`: `crear_paquete.cjs`,
+`extraer_arbore.cjs`, `resolvedor.py`, `servidor_rexistro.py`, `xerar_tl_estatico.py`). É temporal.
+
 ## Next
 
-Decidir co usuario se se segue: probar a construír un paquete de datos á medida e medir a primeira carga real.
+Resolver os nomes `3_<letra>` de LuaLaTeX no resolvedor (quitar o prefixo `3_` e servir o `.tfm`), mirar
+`v-xelatex-esforzo`, xerar `tl/` estático e medir a primeira carga.
