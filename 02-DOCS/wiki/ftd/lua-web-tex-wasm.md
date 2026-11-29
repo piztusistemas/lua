@@ -87,15 +87,44 @@ Condición: facer un paquete de datos propio (ferramenta `texlyre-busytex-build`
 - Trampas atopadas: kpathsea pide letras e Lua **sen extensión** (`cmr10`, `ltluatex`); os módulos Lua con
   punto chegan como `pgfplots.binary` (→ `pgfplots/binary.lua`); mhchem e chemfig non veñen en
   BusyTeX, así que se toman do TeX Live 2026 local; nunca servir `latex-dev`.
-- [ ] Pendente: 5 lualatex fallan pedindo letras `3_cmsy10`, `3_cmmi8`… (nome con prefixo de formato
-  que pide luaotfload) e `v-xelatex-esforzo` falla sen mensaxe.
-- [ ] Pendente: xerar o cartafol estático `tl/` (script `xerar_tl_estatico.py` escrito, sen executar)
-  e medir a primeira carga real (bytes transferidos por documento).
+- [x] Os 5 lualatex que fallaban: BusyTeX garda o baixado como `/tmp/texlive_remote/<fmt>_<nome>` e
+  LuaTeX busca despois a letra `3_cmsy10` no mapa, non a atopa e intenta xerar un mapa de bits
+  (imposible no navegador). Solución: as métricas de Computer Modern, AMS e Latin Modern (`.tfm`) van no
+  paquete base. `v-xelatex-esforzo`: `xdvipdfmx` non volvía atopar `lmroman12-bold` baixada; solución:
+  Latin Modern OpenType tamén no paquete base. Son fallos de BusyTeX, non de Lúa.
+- [x] **38 de 38** documentos OK co paquete `texlive-base` (37,1 MB en LZ4) + baixo demanda.
+- [x] Cartafol estático `tl/<formato>/<nome>` xerado (`xerar_tl_estatico.py`): 39.940 entradas,
+  808 MB no servidor. Árbore de BusyTeX + do TeX Live 2026 local só `babel-galician`, `mhchem`,
+  `chemgreek` e `simplekv` (o que Lúa usa e BusyTeX non trae).
+- [x] Proba cun servidor **puramente estático** (`python3 -m http.server`, sen lóxica): compila.
+
+**Primeira visita medida** (servidor estático, gzip; sen contar logotipos e letras da plantilla):
+
+| Documento | Motor + paquete base | Baixo demanda | Total |
+|---|---|---|---|
+| cronograma, pdflatex | 38,7 MB | 1,5 MB (203 ficheiros) | ~40 MB |
+| cronograma IES, lualatex (1459 KB, mesmo tamaño ca co paquete completo) | 38,7 MB | 2,2 MB (267 ficheiros) | ~41 MB |
+
+Despois, o motor e o paquete quedan na caché do navegador (IndexedDB). Os ficheiros baixo demanda
+quedan na caché HTTP se o servidor manda cabeceiras de caché.
+
+Límites coñecidos:
+- Os ficheiros baixo demanda pídense un a un con XHR síncrono: ~270 peticións en serie na primeira
+  compilación. En rede real (≈30 ms cada unha) son uns 8 s máis a primeira vez.
+- O paquete base vai en LZ4 e gzip apenas o reduce. Dous terzos son o ICU de XeTeX (21 MB sen comprimir).
+  Probar sen ICU ou servir o `.data` sen LZ4 con brotli podería baixalo; sen medir.
+- Calquera outra letra `.tfm` que LuaTeX pida baixo demanda tería o fallo de `3_<letra>`: as que non
+  van no paquete base fallarían en lualatex.
+- Licenza AGPL-3.0 de texlyre-busytex (xa anotado).
+
+Configuración do servidor para `tl/`: os ficheiros non teñen extensión, así que hai que servilos como
+`application/octet-stream` con gzip, e con caché longa. Para `.wasm`: `application/wasm`.
 
 As ferramentas están no scratchpad da sesión (`ferramentas/`: `crear_paquete.cjs`,
 `extraer_arbore.cjs`, `resolvedor.py`, `servidor_rexistro.py`, `xerar_tl_estatico.py`). É temporal.
 
 ## Next
 
-Resolver os nomes `3_<letra>` de LuaLaTeX no resolvedor (quitar o prefixo `3_` e servir o `.tfm`), mirar
-`v-xelatex-esforzo`, xerar `tl/` estático e medir a primeira carga.
+O prototipo de LaTeX no navegador está completo: os 38 documentos compilan desde un servidor estático,
+cunha primeira visita duns 40 MB. Decidir co usuario se se segue co resto do camiño 2 (a parte Go en
+WASM e o adaptador do frontend), ou antes se intenta baixar os 38,7 MB do paquete base.
