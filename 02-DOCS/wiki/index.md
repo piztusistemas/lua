@@ -16,6 +16,7 @@ topic: index
 | Spec: Buxo no idioma de Lúa (clarified) | [sdd/specs/buxo-idiomas.md](sdd/specs/buxo-idiomas.md) |
 | Spec: mensaxes frecuentes de Lúa no idioma activo (clarified) | [sdd/specs/mensaxes-go-idiomas.md](sdd/specs/mensaxes-go-idiomas.md) |
 | Spec: Trasladar — un só sitio para exportar e importar (clarified) | [sdd/specs/trasladar.md](sdd/specs/trasladar.md) |
+| Spec: proxectos de exemplo na Lúa web (draft) | [sdd/specs/exemplos-web.md](sdd/specs/exemplos-web.md) |
 | Plan: Trasladar | [sdd/plans/trasladar.md](sdd/plans/trasladar.md) |
 | Spec: proxectos lixeiros, ventá de formularios e solucións só co resultado | [sdd/specs/reutilizar-formularios.md](sdd/specs/reutilizar-formularios.md) |
 | Plan: reutilizar formularios | [sdd/plans/reutilizar-formularios.md](sdd/plans/reutilizar-formularios.md) |
