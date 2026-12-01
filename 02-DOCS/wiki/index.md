@@ -16,16 +16,28 @@ topic: index
 | Spec: Buxo no idioma de Lúa (clarified) | [sdd/specs/buxo-idiomas.md](sdd/specs/buxo-idiomas.md) |
 | Spec: mensaxes frecuentes de Lúa no idioma activo (clarified) | [sdd/specs/mensaxes-go-idiomas.md](sdd/specs/mensaxes-go-idiomas.md) |
 | Spec: Trasladar — un só sitio para exportar e importar (clarified) | [sdd/specs/trasladar.md](sdd/specs/trasladar.md) |
-| Spec: proxectos de exemplo na Lúa web (draft) | [sdd/specs/exemplos-web.md](sdd/specs/exemplos-web.md) |
+| Spec: proxectos de exemplo na Lúa web (planned) | [sdd/specs/exemplos-web.md](sdd/specs/exemplos-web.md) |
 | Plan: Trasladar | [sdd/plans/trasladar.md](sdd/plans/trasladar.md) |
 | Spec: proxectos lixeiros, ventá de formularios e solucións só co resultado | [sdd/specs/reutilizar-formularios.md](sdd/specs/reutilizar-formularios.md) |
 | Plan: reutilizar formularios | [sdd/plans/reutilizar-formularios.md](sdd/plans/reutilizar-formularios.md) |
 | Spec: traballos na bóveda | [sdd/specs/traballos-boveda.md](sdd/specs/traballos-boveda.md) |
+| Spec: Lúa no navegador (WebAssembly) | [sdd/specs/lua-web.md](sdd/specs/lua-web.md) |
+| Spec: Maxima dentro da Lúa web | [sdd/specs/maxima-web.md](sdd/specs/maxima-web.md) |
+| Plan: Maxima dentro da Lúa web | [sdd/plans/maxima-web.md](sdd/plans/maxima-web.md) |
+| Spec: Buxo dentro da Lúa web | [sdd/specs/buxo-web.md](sdd/specs/buxo-web.md) |
+| Plan: Buxo dentro da Lúa web | [sdd/plans/buxo-web.md](sdd/plans/buxo-web.md) |
+| Verificación: Buxo dentro da Lúa web (2026-11-29) | [sdd/verifications/buxo-web-2026-11-29.md](sdd/verifications/buxo-web-2026-11-29.md) |
+| Verificación: Maxima dentro da Lúa web (2026-11-29) | [sdd/verifications/maxima-web-2026-11-29.md](sdd/verifications/maxima-web-2026-11-29.md) |
+| Proba: LaTeX no navegador (FTD) | [ftd/lua-web-tex-wasm.md](ftd/lua-web-tex-wasm.md) |
+| Proba: Maxima no navegador (FTD) | [ftd/maxima-wasm.md](ftd/maxima-wasm.md) |
+| Maxima: arranque unha vez por sesión (FTD) | [ftd/maxima-estado-base.md](ftd/maxima-estado-base.md) |
 | Plan: traballos na bóveda | [sdd/plans/traballos-boveda.md](sdd/plans/traballos-boveda.md) |
 | Spec: deseño dos documentos sen LaTeX | [sdd/specs/deseno-documentos.md](sdd/specs/deseno-documentos.md) |
 | Plan: deseño dos documentos | [sdd/plans/deseno-documentos.md](sdd/plans/deseno-documentos.md) |
 | Análise crítica e proxecto de melloras: deseño | [sdd/analysis/deseno-documentos.md](sdd/analysis/deseno-documentos.md) |
 | Verificación: deseño (2026-10-16) | [sdd/verifications/deseno-documentos-2026-10-16.md](sdd/verifications/deseno-documentos-2026-10-16.md) |
+| Verificación: web e gráficos no asistente de datos (2026-11-12) | [sdd/verifications/asistente-datos-web-graficos-2026-11-12.md](sdd/verifications/asistente-datos-web-graficos-2026-11-12.md) |
+| Verificación: Lúa no navegador (2026-11-29) | [sdd/verifications/lua-web-2026-11-29.md](sdd/verifications/lua-web-2026-11-29.md) |
 | Plan: melloras do deseño | [sdd/plans/deseno-melloras.md](sdd/plans/deseno-melloras.md) |
 | Protocolo de proba con docentes (deseño) | [sdd/analysis/deseno-proba-docentes.md](sdd/analysis/deseno-proba-docentes.md) |
 | Plan: Buxo no idioma de Lúa (draft) | [sdd/plans/buxo-idiomas.md](sdd/plans/buxo-idiomas.md) |
