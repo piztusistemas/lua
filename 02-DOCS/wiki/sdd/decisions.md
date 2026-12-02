@@ -219,3 +219,79 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 ## 2026-12-01 — Lúa web: proxectos de exemplo (spec en borrador)
 - Petición do usuario: exemplos `.lua` na Lúa web que o administrador cambia pegando ficheiros nun cartafol do servidor. Escollido polo usuario: a lista sae de ler o cartafol (autoindex do servidor, con `indice.json` de reserva); abrir un exemplo mete unha copia propia e avisa de versións novas; aparecen no selector de proxectos. Descartado: índice a man (un paso máis cada vez) e lista xerada en `make web` (obriga a recompilar). Escritorio sen cambios. [Spec](specs/exemplos-web.md).
 - Revisión do mesmo día, pedida polo usuario: sen interface nova. Os exemplos entran sós ao arrincar a Lúa web, coma proxectos, sen a bóveda; un rexistro lembra os recibidos (un borrado non volve; unha versión nova entra ao carón). Descartado: a sección «Exemplos» e o seu chip (máis complicación da que fai falta). [Plan](plans/exemplos-web.md).
+
+## 2026-12-02 — Formularios: columnas calculadas, subtáboas e referencias (Roque en Lúa)
+- Petición do usuario: que os formularios de Lúa poidan ser tan elaborados coma o orzamento de obra de Roque, para facer ferramentas metodolóxicas ou técnicas de calquera tipo e levalas en `.lua`. Escollido polo usuario: estender o motor (opción B), non meter un tipo «orzamento» propio nin un formulario plano sen contas.
+- **Tres capacidades xenéricas** (`formulario_calculo.go`): un `numero` (campo ou columna) con `formula` calcúlase e non se escribe; unha columna `taboa` é unha subtáboa (ata 3 niveis: capítulos → partidas → medicións); o tipo `referencia` escolle unha fila doutra táboa pola súa primeira columna e `referencia.columna` trae os seus valores (un `texto` con fórmula só pode copiar así). Fórmulas co avaliador dos nodos, ampliado con nomes con punto, listas dunha subtáboa en `suma/media/min/max/contar`, `ou(x, defecto)` e baleiros que se propagan (NaN).
+- **O calculado non se garda**: Go calcúlao sempre ao xerar, nas tubaxes e cando o editor o pide (`App.CalcularFormulario`, con pausa ao teclear). Así un CSV, a IA ou un `.lua` de fóra saen ben sumados. Mesmo criterio ca Roque (`RecalcularOrzamento`). Descartado: un avaliador en JS (dúas implementacións da matemática).
+- **Saída sen tocar os escritores**: o destino Táboa pode agrupar por unha subtáboa (títulos + táboas + ficha ao pé) e o nodo novo «Despregar subtáboa» xunta as filas das subtáboas. Saen bloques que xa existían, así que LaTeX, Markdown, Word e ODT non cambian. As columnas `agochado` enchen as contas pero non saen nas táboas.
+- Comprobado con `testdata/formulario_orzamento_obra.json`: o mesmo orzamento dá os mesmos importes co `orzamento.go` de Roque e co motor de Lúa (test `TestFormularioOrzamentoCalculaComaRoque`). Tamén se comprobou na Lúa web cun orzamento dun baño de 6 m² (18 partidas, PEM 3.989,57 €).
+- Compatibilidade: un `.lua` con estes formularios métese nunha Lúa anterior, pero alí as subtáboas saen coma texto («[object Object]») e non hai contas. Hai que publicar a versión nova antes de repartir formularios así.
+
+## 2026-12-02 — Formularios avanzados: orde, módulos abertos e capacidades declaradas
+- Estudo e decisións en [spec formularios-avanzados](specs/formularios-avanzados.md) e [plan](plans/formularios-avanzados.md). O usuario deixou a orde e o BC3 en man de Claude, e pediu que **o construtor sexa aberto**, para que cada quen use Lúa para o que precise.
+- Orde: capacidades (P0) → varios informes → API e porta aberta → construtor. Os informes van antes porque cambian o esquema, e o esquema ten que estar asentado antes de abrilo.
+- Módulos de terceiros: **módulos web nun marco illado** (`sandbox` sen `allow-same-origin`) que falan por `postMessage` coa mesma API `/v1` e permisos que concede o usuario. Igual no escritorio e na web. Descartado: a mesma orixe coma Buxo (o módulo vería todo, `parent.fs` incluído), executables de terceiros (sen illamento) e a API HTTP para eles (a web é estática e no escritorio expón un porto).
+- BC3 fóra do núcleo: primeiro módulo conversor sobre a API.
+- **P0 feito**: cada formulario declara as súas `capacidades` (calculadas ao gardar) e o paquete xúntaas no manifesto. Ao meter, un Lúa que non coñece algunha recusa o formulario e di que actualizar. Motivo: na proba, piztu.org (motor vello) meteu `roque.lua` sen aviso e amosou as subtáboas coma «[object Object]», co risco de estragar datos se se editaban. As versións xa publicadas non len o campo: hai que publicar esta.
+
+## 2026-12-02 — Informes por pestana (fase 1 de formularios avanzados)
+- Petición do usuario: as pestanas de Roque (Medicións, Prezos unitarios, Descompostos, Presuposto, Presuposto sen valorar, Cálculos), cada unha co seu informe ao premer Xerar, tamén na Lúa web.
+- `Formulario.Informes` (`formulario_informes.go`): cada informe ten nome, **os campos que amosa a súa pestana** e a **súa tubaxe** (ou o cableado automático só cos seus campos). O editor de datos amosa unha pestana por informe, e Xerar saca o da pestana activa (`PedidoFormulario.Informe`). A pestana lémbrase por formulario no navegador e non marca o documento como cambiado.
+- Resólvese nun só sitio, `conMotorProblemas`, polo que pasan PDF, TeX, MD, Word, ODT e bóveda: os escritores non saben nada dos informes. O título do documento leva «— <informe>».
+- O destino Táboa agrupa tamén por unha **columna simple** (filas seguidas co mesmo valor). Facía falta para o presuposto sen valorar: despregar → escoller columnas → agrupar por capítulo.
+- Capacidade nova `informes`. O deseñador xestiona os informes na pestana Tubaxes (escoller, crear, renomear, eliminar e campos da pestana).
+- Diferenzas con Roque: «Cálculos» de Roque é unha táboa de variables con nome que se usan nas medicións; en Lúa é «Resumo e cálculos» (os campos calculados do formulario). O «Presuposto sen valorar» de Roque leva ao final o resumo co PEM, IVE e total; o de Lúa non leva importes. Pendentes: parámetros do informe e «Xerar varios».
+- (O mesmo día) Petición do usuario: que ao premer cada pestana o panel da esquerda amose só a información desa pestana, coma Roque (alternativa que propuxo: un formulario por pestana). Escollido: **unha vista por informe** dentro do mesmo formulario: `columnas` (por cada táboa ou subtáboa, pola súa ruta de ids, as columnas que se ven e en que orde) e `despregar` (as subtáboas que a pestana abre xa despregadas). Descartado: un formulario por pestana (os datos duplicaríanse e deixarían de coincidir). Os datos das columnas que non se ven quedan intactos; o usuario pode pechar unha subtáboa que a pestana abre. Sen tubaxe propia, o documento do informe tamén leva só esas columnas. O deseñador configúraa en Tubaxes → informe → «Columnas das táboas».
+- (O mesmo día) Peticións do usuario: quitar «Datos do documento» do orzamento e os informes coma botóns. Principio que lembrou o usuario: **o que é dun formulario vai no `.lua`**, e o programa só dá soporte xenérico. Por iso son opcións do formulario: `senContexto` (o editor non pide centro, curso, quen asina nin logotipo) e `presentacionInformes` («pestanas», por defecto, ou «botons»). As dúas configúranse no deseñador. Revisado: o código de Lúa non ten nada atado aos orzamentos, só exemplos en comentarios e na axuda da IA. A axuda do botón «+ Informe», que citaba Roque, pasou a ser xenérica.
+
+## 2026-12-02 — Os formularios dun .lua son do paquete, non do programa
+- O usuario viu o formulario de orzamentos coma se fose parte de Lúa e pediu que **toda a información estea no .lua e non no programa**: que os formularios dun .lua existan mentres exista o que se meteu e desaparezan con el.
+- Causa: Lúa copia ao catálogo común (biblioteca global, para reutilizar noutros proxectos) todo formulario que se garda dentro dun proxecto (`sincronizarSeHaiProxecto`). Na proba, ademais, actualizouse o formulario chamando a «Gardar formulario» por dentro, e quedou unha copia na biblioteca.
+- Arranxo: ao meter un .lua, os formularios dos seus proxectos márcanse con `paquete` (o nome do ficheiro). Un formulario cun paquete **nunca se copia ao catálogo común**, nin ao editalo e gardalo, e o campo mantense aínda que o editor non o mande. Vive só no seu proxecto e desaparece ao eliminalo. O editor amosa unha etiqueta co nome do .lua. Os formularios creados no propio Lúa seguen indo ao catálogo coma sempre. Tests: `formulario_paquete_test.go`.
+- Aclaración: «Datos da obra», «Cadro de prezos básicos», «Presuposto» ou «Recursos» non son tipos de campo de Lúa. Son seccións e táboas do formulario que trae o .lua. Os tipos que se engadiron son xenéricos: subtáboa, referencia e fórmula.
+
+## 2026-12-02 — Fase 2: API de formularios e módulos web abertos
+- Rutas `/v1` (`api_formularios.go`) sobre `edicion/api`: catálogo do motor, formularios (listar, ler, gardar, validar, calcular, avaliar e xerar md/tex), proxectos, datos dun documento e paquetes `.lua`. Chaman as mesmas funcións ca a interface. Os datos dun formulario en produción piden o permiso `datos.produccion` (`Peticion.TenScope`, engadido en `edicion/api`).
+- **Módulo web = un HTML dun só ficheiro coa súa ficha JSON** (`id="piztu-modulo"`). Lúa gárdao en `<config>/lua/modulos_web/` cos permisos que decidiu o usuario (os denegados lémbranse; unha versión que pide máis volve preguntar).
+- **Illamento**: o módulo corre nun `iframe sandbox="allow-scripts allow-forms allow-downloads"` (sen `allow-same-origin`, desde `srcdoc`) e fala por un `MessageChannel` privado que só se lle dá ao propio marco. O token créao Go (`TokenModulo`) só cos permisos concedidos, e o anfitrión gárdao sen pasarllo ao módulo. A mesma porta no escritorio e na web (`ChamarAPIModulo` → `Servidor.Atender`, sen rede). Descartado: a mesma orixe coma Buxo (vería todo) e a API HTTP en loopback para terceiros (porto aberto no escritorio, imposible na web).
+- `piztu-modulo.js` (MIT) é a biblioteca para autores; o exemplo leva unha copia literal e un test comproba que coincide. Atopado ao probar: un peche de script nun comentario da biblioteca pechaba o bloque dentro do HTML. Arranxado, e cun test.
+- Pendente: módulos dentro dun `.lua`, eventos de cambios e PDF pola API.
+- (O mesmo día) **Coherencia editor ↔ módulo**: antes de abrir un módulo, Lúa garda os documentos abertos; ao pechalo, se o módulo escribiu algo (un PUT que saíu ben, sen contar validar, calcular, avaliar, xerar nin paquetes), volve ler o proxecto. Sen isto, o editor gardaría por riba a súa copia vella. Exemplo e proba: `modulos_exemplo/axuste-porcentaxe.html`, módulo xenérico que sobe ou baixa nunha porcentaxe unha columna numérica (con filtro) e simula co motor antes de escribir. No navegador, +5 % aos materiais do orzamento do baño deu PEM 4.105,48, IVE 410,55 e total 4.516,03, o mesmo ca `orzamento.go` de Roque cos mesmos prezos.
+
+## 2026-12-02 — O construtor de formularios avanzados vai dentro de «Deseñar formulario»
+- O usuario pediu que o construtor non fose unha ferramenta aparte e que resultase moi intuitivo, para usuarios con pouca formación e pouca paciencia. Descartado o módulo «Forxa» da fase 3: abrir outra ferramenta para facer un formulario profesional é unha volta de máis.
+- O deseñador ten pestanas: **Campos · Informes · Probar · Formulario · Tubaxes**. Tubaxes vai en cursiva porque é para usuarios avanzados.
+- **Fórmulas** (antes «cálculo»): o campo suxire ao escribir os nomes da propia fila, os das subtáboas e referencias e os campos do formulario, en por esa orde e co seu rótulo, ademais das funcións cun exemplo. Debaixo di se a fórmula está ben ou que lle pasa, con «Querías dicir «x»?». Mentres se escribe a medias («cantidade *») non marca erro. As regras dío Go (`AxudaFormulaCampo`), non se duplican no JS. A lista de suxestións flota (`position: fixed`) para que a xanela non a recorte.
+- **Columnas dunha táboa**: unha grella propia (`editor-taboa.js`) con miga de pan para entrar nas subtáboas. Unha columna de texto só ofrece «copiar dunha referencia» se a táboa ten unha referencia.
+- **Identificadores**: nos campos e columnas novos seguen o nome. Cambiar un identificador xa gardado pide confirmación e renomea en todas partes: fórmulas, referencias, vistas e tubaxes (`renomearIdentificador`).
+- **Informes**: unha tarxeta por informe (campos, columnas, tubaxe e «Ver como queda» co motor real). **Probar** mostra o formulario tal como o verá quen o use, con datos de proba que non se gardan. **Formulario** recolle os datos xerais e explica como repartilo nun `.lua`.
+- Comprobado no navegador co orzamento do baño: os informes saen ben na vista previa, e en Probar, con GG ao 13 %, os importes recalcúlanse ao momento (PEM 4.105,48, GG 533,71, total 5.103,11).
+
+## 2026-12-02 — Actualizar un formulario dun .lua conservando os datos
+- O problema: unha versión nova dun `.lua` entraba sempre como un proxecto novo e baleiro, así que quen xa o usaba perdía os seus datos.
+- Ao meter un `.lua` cun proxecto, Lúa busca os proxectos que xa teñen algún dos seus formularios **vindo dun .lua** (campo `paquete`). Se os hai, ofrece **«Actualizar «X» e conservar os datos» (recomendado)** ou metelo á parte. Os formularios propios de Lúa nunca se actualizan desde un `.lua`.
+- Ao actualizar (`trasladar_actualizar.go`):
+  - substitúese o formulario (estrutura, fórmulas, informes e tubaxes) e o campo `paquete` pasa a ser o ficheiro novo;
+  - mantense o modo (deseño ou produción) que escolleu quen o usa;
+  - os datos non se tocan;
+  - os formularios novos do paquete engádense ao proxecto, baleiros;
+  - todo vai dentro dunha versión: se algo falla volve como estaba, e despois pódese desfacer.
+- **Campos que desaparecen:** se un campo ou columna con datos xa non está na versión nova, avísase. Os seus datos quedan no ficheiro, pero non se ven nin saen nos informes; se unha versión futura o volve ter, reaparecen. Descartado borralos: sería perder datos por un cambio de quen fai o formulario.
+- Non se actualizan as plantillas: un `.lua` cun formulario actualizado non toca a plantilla que escolleu o usuario.
+- Tests: `trasladar_actualizar_test.go` e `trasladar.test.js`. Probado no navegador con `roque.lua`: ofrece actualizar e o orzamento segue igual (PEM 4.105,48).
+
+## 2026-12-02 — Conversor BC3 coma módulo, non dentro de Lúa
+- O BC3 é cousa dos orzamentos, e Lúa non pode levar nada dun uso concreto (principio do usuario). Por iso é un **módulo web** (`modulos_exemplo/conversor-bc3.html`) que só usa a API pública: ler o formulario, ler e escribir os datos, e calcular.
+- **Meter:** amosa antes o que trae (capítulos, partidas, prezos básicos) e o total que calcula Lúa xunto ao do BC3.
+  - Substitúe o cadro de prezos e o presuposto.
+  - Os datos da obra e as porcentaxes que xa escribiu o usuario mandan sobre os do BC3.
+  - Mentres o módulo está aberto, pódese desfacer.
+- **Sacar:** FIEBDC-3/2016 en ANSI, coas cantidades, prezos e importes que calcula Lúa.
+- **Conversións** (as que o formulario de Roque non pode representar tal cal):
+  - os subcapítulos pasan a ser capítulos «Pai › Fillo»;
+  - os auxiliares con descomposto pasan a ser un prezo básico co seu prezo;
+  - as porcentaxes pasan a euros en cada partida;
+  - as medicións con expresións pasan a ser unha liña co total, e avísase.
+- **Redondeo:** o motor de Lúa redondea o prezo da partida aos decimais da columna, coma Roque e coma os programas de BC3, e por iso os totais coinciden. Comprobado no navegador cun BC3 de proba: 392,13 € en Lúa e no BC3.
+- Non se puido ver o `.bc3` descargado no navegador de proba (o contexto illado de DevTools non garda descargas). A escritura próbase en vitest: a ida e volta co BC3 de proba e cos datos de exemplo do formulario dan o mesmo.
