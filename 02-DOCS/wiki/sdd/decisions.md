@@ -303,3 +303,10 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Produción:** decisión do usuario, «só deseño». En modo produción segue sen haber acceso. A decisión de privacidade non cambia.
 - **Deseñador:** `formularios_listar`, `formulario_outro_ler` e `formulario_outro_cambiar` (este último de tipo confirmar). Decisión do usuario: o aberto segue como borrador, e os outros gárdanse no disco despois de confirmar. Non hai Desfacer. Non se tocan os que están en produción nin os abertos noutra xanela do deseñador. A xanela principal entérase co evento `lua:formulario-gardado`.
 - Tests: `formulario_ia_test.go`, `formulario_outros_ia_test.go`, `ferramentas.test.js` e `ferramentas-formulario.test.js`.
+- **Ampliación (mesmo día): proxectos e formularios desde o asistente xeral.** O asistente respondía «crear un proxecto ou un formulario faise na interface». Principio do usuario: o programa adáptase ás súas peticións e o asistente é a súa man dereita.
+  - Proxectos: `proxectos_listar` (Go), `proxecto_crear` e `proxecto_abrir` (frontend, porque hai que volcar os borradores e recargar as ferramentas, coma no inicio).
+  - Formularios: o xeral ten agora `formulario_axuda`, `formulario_crear` (créao en deseño no proxecto aberto e ábreo), `formularios_listar`, `formulario_outro_ler` e `formulario_outro_cambiar` (confirmar). O deseñador tamén ten `formulario_crear`.
+  - `ferramenta_activa` acepta calquera ferramenta da columna esquerda, incluídos os formularios (`form:<id>`).
+  - O prompt di que non responda «faise na interface» cando ten unha ferramenta para facelo.
+  - Segue igual: en produción non hai acceso aos datos, e un formulario en produción non se cambia.
+  - Tests: `asistente_proxectos_test.go` e `ferramentas.test.js`.

@@ -34,11 +34,12 @@ formularios do proxecto cando fai falta.
 - [x] A xanela principal recolle o formulario gardado polo asistente (evento `lua:formulario-gardado`).
 - [x] Decisión en `decisions.md`. Non hai páxina de axuda do asistente en `help/`.
 - [x] `gofmt`, `go vet`, `go test` e `npm test` en verde.
-- [ ] Proba á man coa IA real: axustar un orzamento a un límite.
+- [x] Asistente xeral: crear e abrir proxectos, crear formularios, cambiar a estrutura de calquera e ir a calquera ferramenta (tests Go e vitest).
+- [ ] Proba á man coa IA real: axustar un orzamento a un límite; crear un proxecto cun formulario.
 
 ## Evidencia
 
-`go test .` ok; vitest 699/699; `gofmt -l` baleiro; `go vet` limpo (2026-12-03).
+`go test .` ok; vitest 702/702; `gofmt -l` baleiro; `go vet` limpo (2026-12-03).
 
 ## Seguinte paso
 
