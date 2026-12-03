@@ -310,3 +310,15 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
   - O prompt di que non responda «faise na interface» cando ten unha ferramenta para facelo.
   - Segue igual: en produción non hai acceso aos datos, e un formulario en produción non se cambia.
   - Tests: `asistente_proxectos_test.go` e `ferramentas.test.js`.
+
+## 2026-12-03 — O asistente chega ao resultado en menos pasos
+- O problema: crear unha plantilla levaba 30-40 pasos (idas e voltas á IA). Cada paso reenvía a conversa enteira coas imaxes, así que custa tempo e cartos.
+- Causas: a vista previa amosaba unha páxina por chamada e recompilaba en cada unha; cambiar e ver eran dous pasos; nada pedía agrupar; non había tope de correccións; un erro de LaTeX custaba 3 pasos.
+- Cambios:
+  - `plantilla_previsualizar` e `formulario_probar` aceptan `paxinas` (-1 = a última) e `formatos`: unha compilación por formato e ata 6 imaxes nunha chamada.
+  - `plantilla_editor_cambiar` acepta `ver` e `formulario_cambiar` acepta `probar`: cambio e vista no mesmo paso.
+  - Se non compila, o erro trae xa o anaco do log e o .tex arredor (`detalleUltimoErro`), sen chamar a `rexistro_ler`.
+  - Regras «POUCOS PASOS» en todos os asistentes (`regrasPasos`): ler unha vez, agrupar, chamadas en paralelo, como moito 2 roldas de corrección e despois preguntar.
+  - O borrador dunha plantilla pequena (≤ 6000 caracteres) vai no estado inicial.
+  - Ao rematar, o panel amosa unha liña cos pasos e as ferramentas usadas (`asistente.resumo`, nos catro idiomas).
+- Descartado: subir `MAX_PASOS`. Non reduce os pasos; só fai que haxa que dicir «continúa» menos veces.
