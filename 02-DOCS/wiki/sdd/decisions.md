@@ -295,3 +295,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
   - as medicións con expresións pasan a ser unha liña co total, e avísase.
 - **Redondeo:** o motor de Lúa redondea o prezo da partida aos decimais da columna, coma Roque e coma os programas de BC3, e por iso os totais coinciden. Comprobado no navegador cun BC3 de proba: 392,13 € en Lúa e no BC3.
 - Non se puido ver o `.bc3` descargado no navegador de proba (o contexto illado de DevTools non garda descargas). A escritura próbase en vitest: a ida e volta co BC3 de proba e cos datos de exemplo do formulario dan o mesmo.
+
+## 2026-12-03 — O asistente é a man dereita do usuario cos formularios
+- O problema: o asistente xeral non tiña ferramentas para os datos dun formulario. Respondía que non podía baleiralo nin enchelo, e non podía axustar un orzamento a un límite.
+- **Asistente xeral:** ten `formulario_datos_ler` e `formulario_datos_cambiar` sobre o formulario activo, en calquera formulario e proxecto. Son as mesmas ferramentas e a mesma validación ca o «Asistente datos». Pode baleirar, encher, cambiar celas, quitar filas e cambiar prezos e medicións sen límites, a petición do usuario.
+- **Cálculos:** ao ler, a IA ve os valores calculados (importes e totais, desde `CalcularFormulario`) e que campos son fórmulas. Ao cambiar, recibe os `totais` novos, e así pode axustar un orzamento a un límite e comprobalo. Nunca escribe nunha fórmula: nunha táboa ignórase e nunha cela ou campo dá erro.
+- **Produción:** decisión do usuario, «só deseño». En modo produción segue sen haber acceso. A decisión de privacidade non cambia.
+- **Deseñador:** `formularios_listar`, `formulario_outro_ler` e `formulario_outro_cambiar` (este último de tipo confirmar). Decisión do usuario: o aberto segue como borrador, e os outros gárdanse no disco despois de confirmar. Non hai Desfacer. Non se tocan os que están en produción nin os abertos noutra xanela do deseñador. A xanela principal entérase co evento `lua:formulario-gardado`.
+- Tests: `formulario_ia_test.go`, `formulario_outros_ia_test.go`, `ferramentas.test.js` e `ferramentas-formulario.test.js`.
