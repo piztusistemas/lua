@@ -329,3 +329,9 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - Ao volver, se o `id` corresponde cunha plantilla existente, pregúntase se se substitúe ou se entra como nova.
 - Na web descárgase en `.zip`, porque o navegador non escribe cartafoles; impórtase escollendo o cartafol descomprimido.
 - `edicion/plantilla.ImportarBundleDe` sae de `ImportarBundle` para reutilizar a alta dunha plantilla nova. O comportamento de antes non cambia.
+
+## 2026-12-03 — A web leva o seu `.htaccess` para Apache
+- O problema: en piztu.org/lua, Maxima dicía «a páxina non está illada». Apache non mandaba `Cross-Origin-Opener-Policy` nin `Cross-Origin-Embedder-Policy`, e sen elas o navegador non dá `SharedArrayBuffer`. O servidor de proba (`web/servir`) si as manda, e por iso en local funcionaba.
+- Decisión: `web/apache/.htaccess`, que `make web` copia a `dist-web/`. Replica `web/servir`: as cabeceiras, `application/wasm`, os `.br`/`.gz` xa feitos (nunca en HEAD nin con rangos), compresión ao voo agás `maxima/`, e caché longa para `tl/`, `busytex-*` e `assets/`.
+- Probado cun Apache 2.4 local: cabeceiras, tipos, br/gzip, HEAD e rangos de Maxima co tamaño real.
+- Require que o servidor permita `.htaccess`. Se non o permite, as mesmas liñas van no VirtualHost.
