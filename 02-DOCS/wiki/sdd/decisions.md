@@ -322,3 +322,10 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
   - O borrador dunha plantilla pequena (≤ 6000 caracteres) vai no estado inicial.
   - Ao rematar, o panel amosa unha liña cos pasos e as ferramentas usadas (`asistente.resumo`, nos catro idiomas).
 - Descartado: subir `MAX_PASOS`. Non reduce os pasos; só fai que haxa que dicir «continúa» menos veces.
+
+## 2026-12-03 — Plantillas como cartafol de texto editable
+- O problema: o `.lua` é un ZIP, así que un editor non o pode abrir para mellorar a plantilla. O UTF-8 xa estaba dentro.
+- Decisión: un formato propio de edición, `piztu-plantilla-cartafol` (v1). Cada texto longo vai no seu ficheiro, o resto en `plantilla.json` e as imaxes en `imaxes/`. Leva un `LEME.md` para persoas e para IA. O bundle `.json` e o `.lua` seguen sendo os formatos para compartir.
+- Ao volver, se o `id` corresponde cunha plantilla existente, pregúntase se se substitúe ou se entra como nova.
+- Na web descárgase en `.zip`, porque o navegador non escribe cartafoles; impórtase escollendo o cartafol descomprimido.
+- `edicion/plantilla.ImportarBundleDe` sae de `ImportarBundle` para reutilizar a alta dunha plantilla nova. O comportamento de antes non cambia.
