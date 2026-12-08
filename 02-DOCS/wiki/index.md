@@ -18,6 +18,11 @@ topic: index
 | Spec: Trasladar — un só sitio para exportar e importar (clarified) | [sdd/specs/trasladar.md](sdd/specs/trasladar.md) |
 | Spec: proxectos de exemplo na Lúa web (planned) | [sdd/specs/exemplos-web.md](sdd/specs/exemplos-web.md) |
 | Spec: formularios avanzados e módulos abertos (clarified, P0 feito) | [sdd/specs/formularios-avanzados.md](sdd/specs/formularios-avanzados.md) · [plan](sdd/plans/formularios-avanzados.md) |
+| Spec: calculadora ao estilo de CalcMe, con Maxima e Python (approved) | [sdd/specs/calculadora.md](sdd/specs/calculadora.md) · [plan](sdd/plans/calculadora.md) |
+| Spec: calculadora con deseño propio (approved in autopilot) | [sdd/specs/calculadora-deseno.md](sdd/specs/calculadora-deseno.md) |
+| Spec: calculadora con variantes, PDF de alumno e profesor, paso a problemas (approved in autopilot) | [sdd/specs/calculadora-variantes.md](sdd/specs/calculadora-variantes.md) · [progreso](sdd/progress/calculadora-v2.md) · [verificación](sdd/verifications/calculadora-v2-2026-12-08.md) |
+| FTD: aviso de progreso da primeira carga | [ftd/calculadora-progreso-carga.md](ftd/calculadora-progreso-carga.md) |
+| Spec: plataforma de módulos — illados, portables, con documento e servizos; a calculadora coma módulo (verified) | [sdd/specs/plataforma-modulos.md](sdd/specs/plataforma-modulos.md) · [plan](sdd/plans/plataforma-modulos.md) |
 | Facer módulos para Lúa (guía para autores e API `/v1`) | [modulos-web.md](modulos-web.md) |
 | Plan: Trasladar | [sdd/plans/trasladar.md](sdd/plans/trasladar.md) |
 | Spec: proxectos lixeiros, ventá de formularios e solucións só co resultado | [sdd/specs/reutilizar-formularios.md](sdd/specs/reutilizar-formularios.md) |
@@ -28,6 +33,7 @@ topic: index
 | Plan: Maxima dentro da Lúa web | [sdd/plans/maxima-web.md](sdd/plans/maxima-web.md) |
 | Spec: Buxo dentro da Lúa web | [sdd/specs/buxo-web.md](sdd/specs/buxo-web.md) |
 | Plan: Buxo dentro da Lúa web | [sdd/plans/buxo-web.md](sdd/plans/buxo-web.md) |
+| Verificación: plataforma de módulos (2026-12-08) | [sdd/verifications/plataforma-modulos-2026-12-08.md](sdd/verifications/plataforma-modulos-2026-12-08.md) |
 | Verificación: Buxo dentro da Lúa web (2026-11-29) | [sdd/verifications/buxo-web-2026-11-29.md](sdd/verifications/buxo-web-2026-11-29.md) |
 | Verificación: Maxima dentro da Lúa web (2026-11-29) | [sdd/verifications/maxima-web-2026-11-29.md](sdd/verifications/maxima-web-2026-11-29.md) |
 | Proba: LaTeX no navegador (FTD) | [ftd/lua-web-tex-wasm.md](ftd/lua-web-tex-wasm.md) |

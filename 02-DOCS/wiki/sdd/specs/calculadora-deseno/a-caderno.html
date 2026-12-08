@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora — proposta A: Caderno</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+/* Grella: carril 260 + folla (ata 820) centrada no resto. */
+.app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.app > * { min-width: 0; }
+.paxina .lina__corpo { min-width: 0; }
+.paxina .lina__entrada { overflow-x: auto; }
+.carril { border-right: 1px solid var(--border-color); padding: 18px 20px; display: flex; flex-direction: column; gap: 22px; background: var(--bg-main); }
+.marca { font-weight: 650; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.marca small { color: var(--text-muted); font-weight: 500; }
+.follas { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.follas button { width: 100%; display: flex; justify-content: space-between; border: 0; background: transparent; padding: 7px 10px; border-radius: var(--radius-sm); text-align: left; }
+.follas button:hover { background: var(--btn-neutral-bg); }
+.follas [aria-current] { background: var(--panel-bg); outline: 1px solid var(--border-color); font-weight: 600; }
+.follas .num { color: var(--text-faint); font-size: 12px; }
+.engadir { color: var(--text-muted); font-size: 13px; border: 0; background: none; padding: 6px 10px; text-align: left; }
+.vars { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vars td { padding: 6px 4px; border-top: 1px solid var(--border-color); }
+.vars td:first-child { font: italic 15px "Lua Termes", serif; width: 22px; }
+.vars .rango { color: var(--text-muted); }
+.vars .val { text-align: right; font-weight: 600; }
+.variante { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 8px 10px; border-radius: var(--radius); background: var(--panel-bg); border: 1px solid var(--border-color); }
+.variante b { font-size: 18px; }
+.principal { padding: 22px 32px 48px; }
+.cabeceira { max-width: 820px; margin: 0 auto 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.achado { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.achado .mal { color: var(--off); font-weight: 600; }
+.accions-folla { display: flex; gap: 8px; align-items: center; }
+.interruptor { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.interruptor input { width: 32px; height: 18px; accent-color: var(--primary); }
+.paxina { max-width: 820px; margin: 0 auto; background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 18px 20px 24px; }
+.paxina--alumno { background: #fff; }
+.contexto { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 2px; align-items: center; padding-top: 8px; border-top: 1px solid var(--primary-soft-border); }
+.contexto button { border: 0; background: transparent; padding: 4px 7px; border-radius: 6px; font-size: 13px; color: var(--text-dark); }
+.contexto button:hover { background: var(--panel-bg); }
+.contexto .sep { width: 1px; height: 18px; background: var(--primary-soft-border); margin: 0 6px; }
+.contexto .buscar { margin-left: auto; color: var(--text-muted); display: flex; gap: 6px; align-items: center; }
+.nova-lina { max-width: 820px; margin: 10px auto 0; display: flex; gap: 6px; color: var(--text-muted); font-size: 13px; }
+.estado { max-width: 820px; margin: 10px auto 0; font-size: 12px; color: var(--text-muted); }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .carril { border-right: 0; border-bottom: 1px solid var(--border-color); flex-direction: row; flex-wrap: wrap; gap: 14px; }
+  .carril > section { flex: 1 1 280px; min-width: 0; }
+  .marca { flex-basis: 100%; }
+  .accions-folla { flex-wrap: wrap; }
+  .principal { padding: 16px 20px 40px; }
+  .cabeceira { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="carril" aria-label="Follas e variables">
+    <div class="marca">Calculadora <small>· Lúa</small></div>
+    <section aria-labelledby="t-follas">
+      <h2 id="t-follas">Follas</h2>
+      <ul class="follas" id="follas"></ul>
+      <button class="engadir">+ Nova folla</button>
+    </section>
+    <section aria-labelledby="t-vars">
+      <h2 id="t-vars">Variables desta folla</h2>
+      <table class="vars num" id="vars"></table>
+      <button class="engadir">+ Variable</button>
+      <div class="variante"><span>Variante <b class="num" id="nvar"></b></span><button class="btn">Nova variante</button></div>
+    </section>
+  </aside>
+  <main class="principal">
+    <div class="cabeceira">
+      <div>
+        <h1>Derivadas</h1>
+        <div class="achado" id="achado"></div>
+      </div>
+      <div class="accions-folla">
+        <label class="interruptor"><input type="checkbox" role="switch" id="alumno"> Ver coma o alumno</label>
+        <button class="btn">Xerar PDF ▾</button>
+        <button class="btn btn--primario" title="Ctrl+Intro">Calcular</button>
+      </div>
+    </div>
+    <div class="paxina" id="paxina"></div>
+    <div class="nova-lina"><button class="btn btn--pantasma">+ Maxima</button><button class="btn btn--pantasma">+ Python</button><button class="btn btn--pantasma">+ Texto</button></div>
+    <div class="estado" role="status">Calculado, con 1 liña con erro.</div>
+  </main>
+</div>
+<script src="datos.js"></script>
+<script>
+const F = window.FOLLA
+document.getElementById('follas').innerHTML = F.follas.map((f) => `<li><button ${f.activa ? 'aria-current="page"' : ''}><span>${f.nome}</span><span class="num">${f.linas}</span></button></li>`).join('')
+document.getElementById('vars').innerHTML = F.variables.map((v) => `<tr><td>${v.nome}</td><td class="rango">${v.modo === 'fixa' ? 'fixa' : `${v.de} … ${v.ata}`}</td><td class="val">${v.valor}</td></tr>`).join('')
+document.getElementById('nvar').textContent = F.variante
+const vals = F.variables.map((v) => `${v.nome} = ${v.valor}`).join(', ')
+const conErro = F.linas.filter((l) => l.erro)
+document.getElementById('achado').innerHTML = `Variante ${F.variante} · ${vals} · <span class="mal">liña ${conErro[0].n} con erro</span>`
+const contexto = `<div class="contexto" role="toolbar" aria-label="Accións da liña">
+  ${window.FORMATO.slice(0, 5).map((f) => `<button>${f}</button>`).join('')}<span class="sep"></span>
+  ${window.ACCIONS.slice(0, 6).map((a) => `<button>${a}</button>`).join('')}<button aria-haspopup="menu">Máis ▾</button>
+  <button class="buscar">Funcións <span class="kbd">Ctrl K</span></button></div>`
+const pintar = (alumno) => {
+  document.getElementById('paxina').classList.toggle('paxina--alumno', alumno)
+  document.getElementById('paxina').innerHTML = F.linas.map((l) => window.pintarLina(l, { activa: !alumno && l.n === 2, vistaAlumno: alumno, extraActiva: contexto })).join('')
+}
+document.getElementById('alumno').addEventListener('change', (e) => pintar(e.target.checked))
+const enAlumno = location.hash === '#alumno'
+document.getElementById('alumno').checked = enAlumno
+pintar(enAlumno)
+</script>
+</body>
+</html>

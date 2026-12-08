@@ -335,3 +335,68 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - Decisión: `web/apache/.htaccess`, que `make web` copia a `dist-web/`. Replica `web/servir`: as cabeceiras, `application/wasm`, os `.br`/`.gz` xa feitos (nunca en HEAD nin con rangos), compresión ao voo agás `maxima/`, e caché longa para `tl/`, `busytex-*` e `assets/`.
 - Probado cun Apache 2.4 local: cabeceiras, tipos, br/gzip, HEAD e rangos de Maxima co tamaño real.
 - Require que o servidor permita `.htaccess`. Se non o permite, as mesmas liñas van no VirtualHost.
+
+
+## 2026-12-07 — Calculadora ao estilo de CalcMe, con Maxima e Python
+- O que se pediu: emular calcme.com (revisada co navegador: follas, liñas entrada→resultado, barra de accións, paleta por temas e gráficas) con Maxima para calcular e debuxar, e facela multipropósito: tamén para programar. O usuario engadiu: «non quero que perda a capacidade de imprimir».
+- Escollas do usuario (pregunta a pregunta): **ferramenta propia** (non módulo aberto), **Maxima + Python**, gráficas **Maxima → SVG** (e TikZ no PDF), **núcleo completo**.
+- **Forma:** terceira ferramenta integrada (`calculadora`), co controlador das outras: borrador no proxecto, desfacer, Xerar, `.tex`, Markdown e Trasladar sen código novo. Word e ODT non (erro que o di).
+- **Cálculo:** cada Calcular recalcula a folla de arriba abaixo nunha sesión limpa (estado base de Maxima). Descartado manter o estado entre liñas editadas: o resultado dependería da orde de edición, coma nun caderno desordenado.
+- **Maxima:** sesión propia (non a dos problemas), aberta só cando unha folla ten liñas de Maxima. Cancelar mátaa e reábrese no seguinte cálculo. `edicion/cas` gaña `TeXCru`, `SVGPreferido` e, no escritorio, o estilo TikZ de gnuplot canda o documento (en macOS non vén en TeX Live).
+- **Python:** un só controlador (`calculadora_python.py`) para o escritorio (`python3 -I` do sistema, exec sen shell, 30 s) e a web (Pyodide 314.0.8 nun Web Worker). **Dependencia nova (constitución 1.2):** Pyodide, só na web, descargado por `make web` (núcleo + numpy, matplotlib e sympy coas súas dependencias, comprobados co sha256 de `pyodide-lock.json`; 35 MB que só se baixan se se usan). Descartado: Pyodide desde a CDN en tempo de execución (a web é autosuficiente, coma Maxima) e JavaScript coma linguaxe (menos material para o alumnado). A decisión de 2026-11 de non levar Python ao navegador era para Buxo e segue igual.
+- **Imprimir:** Xerar recalcula en modo impresión: Maxima en LaTeX (gráficas TikZ coas letras do documento) e matplotlib en PDF. Entradas en caixa monoespazada, resultados en `\[…\]`, erros en vermello.
+- Tests: `edicion/cas/calculadora_test.go`, `calculadora_test.go`, `calculadora_escritorio_test.go` (Maxima, gnuplot, Python e LaTeX reais; sáltase se faltan), `frontend/src/calculadora/modelo.test.js` e `plataforma/web/python.test.js`.
+
+## 2026-12-07 — Calculadora: notación matemática e comprobar con «?»
+- O que se pediu: que a fórmula se vexa en notación matemática ao escribila (non `1/2+1/2=1`), comprobar coma CalcMe (`1/2+1/2=1?` di se é correcto) e atallos de teclado (Maiús+7 fai a fracción).
+- **Notación:** as liñas de Maxima escríbense nun campo MathLive (xa era dependencia, do editor de fórmulas). Gárdase o escrito (`tex`) e a súa tradución a Maxima (`entrada`), que é o que se calcula; `tex` manda e tradúcese de novo ao abrir. Tradutor propio nas dúas direccións (`frontend/src/calculadora/maxima-latex.js`): os conversores de MathLive (AsciiMath) perden información para Maxima (`diff` → `d i f f`, `%pi`, raíces n-ésimas). Convención de CalcMe: letras seguidas multiplícanse (`xy`), salvo diante de paréntese (función). O que non é unha fórmula (programas, varias sentenzas, cadeas) queda en código; cada liña pódese pasar a código e volver (Ctrl+Maiús+K; M xa era Límite).
+- **Teclas:** `/` e `?` decídense polo carácter escrito (`e.key`), non pola tecla física: MathLive confundía o `?` do teclado galego/castelán (Maiús+') co `/` inglés e facía unha fracción.
+- **Comprobar:** unha liña de Maxima que remata en `?` avalía `is(equal(lhs, rhs))` (igualdades: identidades simbólicas incluídas) ou `is(expr)` (desigualdades) e dá «si», «non» ou «indeterminado». O `?` quítase antes de mandalo: en Maxima é o escape de Lisp.
+- **Imprimir:** a entrada en notación sae coma fórmula (sen as macros propias de MathLive) e a comprobación coma texto; as liñas en código seguen en caixa monoespazada.
+- Tests: `maxima-latex.test.js` (ida, volta e ida e volta), `modelo.test.js`, `calculadora_test.go` e `TestCalculadoraComprobaReal` co Maxima real.
+
+## 2026-12-08 — Plataforma de módulos: illados, portables e con documento; a calculadora coma módulo
+- O que se pediu: módulos que funcionen na web e no escritorio só con trasladar o proxecto, que a comunidade poida facer, sen que o código de fóra poña en risco o equipo, a páxina nin o servidor. Spec: [specs/plataforma-modulos.md](specs/plataforma-modulos.md).
+- **Atopado:** no escritorio `system("touch F")` de Maxima crea F (comprobado o 2026-12-08 co Maxima de Homebrew). Calquera Maxima que chega de fóra (un módulo que chama ao cálculo de formularios, un `.lua` alleo con problemas) executa ordes do sistema. Python é igual.
+- Escollas do usuario (aceptou as cinco recomendacións): **motor illado** (Maxima e Python wasm) para todo o que pide un módulo e para os proxectos «de fóra» ata confiar, tamén no escritorio; a **calculadora substitúe** a ferramenta interna e pasa a ser un módulo oficial; os **oficiais veñen instalados** e viaxan no `.lua`; **sinatura e catálogo** para outro ciclo. Modo: autopiloto.
+- Descartado: filtrar `system` (Maxima chega a Lisp con `:lisp` e `?run-shell-command`; Python non se pode filtrar); illamento do sistema operativo (tres implementacións, a de macOS obsoleta); cartafoles de proxectos externos (o usuario prefire unha solución igual en todos os navegadores; Firefox e Safari non teñen `showDirectoryPicker`).
+- (O mesmo día, implementación) **O LaTeX do equipo non se pode illar.** Con TeX Live 2026, `\input{/ruta/absoluta}`, `\input{../x}` e `\openin` len o ficheiro aínda con `openin_any=p` (e `TEXMFOUTPUT`). Por iso no escritorio o PDF pedido por un módulo alleo rexéitase cun erro que manda á Lúa web (alí compila o LaTeX do navegador); os oficiais compilan co TeX do equipo. LaTeX illado no escritorio (BusyTeX na xanela, coma Maxima): ciclo seguinte. Descartado filtrar o LaTeX (`\csname`, catcodes, `\IfFileExists`, imaxes con ruta absoluta…).
+- (O mesmo día) **Motor illado no escritorio:** a xanela de Wails non ten `crossOriginIsolated` (sen `SharedArrayBuffer`), así que o worker de Maxima wasm pide a entrada a Go cun XMLHttpRequest síncrono ao manexador de recursos (`/motor-illado/`), sen porto. Os ficheiros dos motores sérvense en `/motores/` desde a caché do usuario, descargados da Lúa web oficial e comprobados co sha256 dun manifesto embebido (`web/motores-manifesto.mjs`). Probado en macOS cun arnés real: arranque 1 s, `system()` e `ext:run-program` fallan. Sen probar en Windows e Linux.
+- (O mesmo día) **CSP nos módulos** (`frontend/src/modulos/csp.js`): `default-src 'none'`, só código en liña e `data:`/`blob:`. WebRTC non o para a CSP en todos os navegadores: quítase antes do código do módulo e dos marcos que cree (medida de máis; un módulo moi decidido podería recuperalo nun marco creado e lido no mesmo instante: risco residual coñecido).
+- (O mesmo día) **A web descarga os módulos oficiais ao abrilos** (AC17). Coa calculadora dentro do `lua.wasm`, a descarga inicial da web subía un 8,5 % (o límite era un 5 %). Agora o `lua.wasm` leva só `modulos_oficiais/oficiais.json` (ficha e sha256 de cada oficial) e descarga `modulos/<id>.html?v=<pegada>` cando se abre, comprobando a pegada antes de usalo: un HTML que non coincide non se carga. O escritorio segue levándoos dentro. Resultado: +0,38 % na carga inicial. `TestCatalogoOficiaisAXogo` comproba que catálogo e HTML van a xogo.
+- (O mesmo día) **Modo proba para autores** (AC15): o módulo dun ficheiro corre sen instalarse cun token `modulo:proba:<id>`, que nunca é o dun oficial: calcula sempre no motor illado, aínda que a ficha diga `"id": "calculadora"`. O documento vive só na memoria do visor. Os erros do marco chegan por un script que só se mete en modo proba (`SHIM_DEPURAR`). «Recargar» usa `showOpenFilePicker` se existe (Chrome, Edge); se non, o `File` do `<input>` e, se o navegador non o deixa reler, volve pedir o ficheiro.
+
+## 2026-12-08 — gnuplot á parte de Maxima na web e no motor illado
+- O que se pediu: revisar se Lúa infrinxe algunha licenza. **Atopado:** o Maxima wasm do port leva un gnuplot modificado (fork, `-DLIBGNUPLOT`) enlazado no mesmo programa. A licenza de gnuplot é libre pero non compatible coa GPL de Maxima (FSF), e distribuíamos un gnuplot modificado. Ademais: falta a ligazón ao código fonte (AGPL §13) e os avisos de licenza de terceiros (MIT/Apache) nas compilacións (tarefa seguinte).
+- Opcións vistas: substituír gnuplot por JSXGraph (pantalla) + pgfplots (PDF) — pecha a licenza pero perde 3D, implícitas, curvas de nivel e `draw` ata refacelos en fases; manter gnuplot e engadir JSXGraph — non pecha nada. **Escolla do usuario: separar gnuplot de Maxima** (todas as gráficas iguais, licenza pechada).
+- Feito: `libgnuplot.so` é agora unha ponte de Lúa (`web/maxima/libgnuplot-ponte.c`, 346 bytes, sen código de gnuplot) e o worker executa o **gnuplot oficial 6.0.6 sen modificar** (`gnuplot-programa.sh`, sha256 fixado) nunha instancia wasm nova por gráfica: programas separados que se falan por ficheiros e argumentos, coma no escritorio. Maxima non se recompila. Ficha: [../ftd/gnuplot-separado.md](../ftd/gnuplot-separado.md).
+- Caché: o worker de Maxima, gnuplot.js e gnuplot.wasm cárganse con `?v=<hash do contido>`: ningún navegador colle unha versión vella. Risco: o escritorio descarga os motores da Lúa web oficial, así que esta ten que publicarse antes de distribuír un escritorio co manifesto novo.
+
+## 2026-12-08 — O escritorio calcula sempre cos motores illados
+- **Pedido.** Q15 da plataforma de módulos: a orixe dos ficheiros é falsificable e un ficheiro alterado podía calcular co Maxima e o Python do equipo. O usuario preguntou que custaría usar sempre os motores illados.
+- **Medido** (`ftd/comparar-motores-illados.md`): 21 problemas reais e a calculadora dan o mesmo resultado no nativo e no wasm.
+  - Só cambia a forma do TeX: `\over` fronte a `\frac`.
+  - O Python do equipo non tiña sympy, numpy nin matplotlib.
+  - Tempos co motor arrancado: o wasm é 7-9 veces máis lento, pero un exame calcúlase en menos de 1 s. O primeiro cálculo leva 10-15 s, mentres carga.
+- **Decisión do usuario.** Maxima e Python sempre illados no escritorio (`usarMotoresIllados` en main), para que ninguén teña que instalar nada.
+- **Consecuencias.**
+  - A Q15 deixa de ser un risco de execución no equipo; queda só como confianza nos datos.
+  - Isto substitúe a Q6 (os módulos oficiais usaban o Maxima nativo).
+  - «Confiar» nun proxecto xa non cambia o motor.
+  - O escritorio descarga os motores da web oficial, así que hai que publicala (con Pyodide e gnuplot) antes de repartir esta versión.
+  - O PDF segue usando o TeX do equipo.
+
+## 2026-12-08 — Calculadora v2: deseño propio e variantes
+- **Pedido.** Que a calculadora deixe de parecerse a calcme.com sen perder funcións. Engadir variables aleatorias, PDF de alumno e de profesor en N variantes, paso a problemas e aviso de carga.
+- **Obxección exposta.** Os problemas dos formularios xa teñen variantes. Un segundo sistema podería contradicilos.
+  - **Resposta:** a calculadora usa o mesmo modelo de variables e o mesmo sorteo ca os problemas.
+- **Escollas do usuario.**
+  - Variables igual ca os problemas.
+  - Marca por liña no PDF do alumno (por defecto, sen resultados).
+  - 2-3 propostas de deseño con imaxes.
+  - Autopilot («Ata o final só»).
+- **Reparto.**
+  - FTD `calculadora-progreso-carga`: feito, `6b283a71`.
+  - Spec `calculadora-deseno`.
+  - Spec `calculadora-variantes`.
+- **Consecuencia.** Supera a decisión do 2026-12-07 («ao estilo de CalcMe») no que respecta á estrutura.

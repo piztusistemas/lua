@@ -1,0 +1,61 @@
+:root {
+    color-scheme: light;
+    --bg-main: oklch(97.3% 0.004 264);
+    --panel-bg: oklch(100% 0 0);
+    --header-bg: oklch(100% 0 0);
+    --border-color: oklch(91% 0.006 264);
+    --border-strong: oklch(85% 0.008 264);
+    --text-dark: oklch(23% 0.02 264);
+    --text-muted: oklch(52% 0.018 264);
+    --text-faint: oklch(68% 0.014 264);
+
+    --btn-neutral-bg: oklch(96.8% 0.006 264);
+    --btn-neutral-bg-hover: oklch(90.5% 0.007 264);
+    --btn-neutral-text: oklch(38% 0.018 264);
+
+    --primary: oklch(56% 0.19 276);
+    --primary-hover: oklch(50% 0.2 276);
+    --primary-soft: oklch(94.5% 0.03 276);
+    --primary-soft-border: oklch(86% 0.06 276);
+    --on: #10b981;
+    --off: #dc2626;
+    --send: #0ea5e9;
+
+    /* Distintivo de "Intelixencia artificial" (bloque de IA de Opcións e
+       xerador de plantillas) - degradado violeta->ciano, para diferencialo
+       claramente das accións normais. */
+    --ai-1: oklch(64% 0.19 302);
+    --ai-2: oklch(70% 0.15 218);
+    --ai-soft: oklch(95.5% 0.025 300);
+    --ai-border: oklch(85% 0.06 300);
+
+    --amber: oklch(72% 0.15 70);
+    --amber-soft: oklch(95% 0.045 75);
+    --amber-soft-border: oklch(85% 0.09 75);
+
+    /* Fondos suaves dos bloques de Opcións (.options-block--*, style.css
+       "Opcións: grid de bloques") - mesma fórmula ca --primary-soft/--ai-soft
+       de enriba (L~95%, chroma baixo), só cambiando o matiz (hue) para
+       diferenciar cada bloque a golpe de vista. */
+    --teal-soft: oklch(95% 0.035 200);
+    --teal-soft-border: oklch(85% 0.07 200);
+    --success-soft: oklch(95% 0.035 155);
+    --success-soft-border: oklch(85% 0.08 155);
+
+    /* Azul, non violeta coma en piztu/frontend/src/app.css — desviación
+       intencional da sincronía de cores de arriba: pedido explicitamente
+       así para o botón "i" de Lua cando hai actualización. */
+    --actualizacion: #ea580c;
+    --actualizacion-hover: #c2410c;
+
+    --radius-lg: 16px;
+    --radius: 10px;
+    --radius-sm: 7px;
+
+    --shadow-sm: 0 1px 2px oklch(20% 0.02 264 / .07);
+    --shadow-md: 0 6px 20px oklch(20% 0.02 264 / .09), 0 1px 3px oklch(20% 0.02 264 / .06);
+    --shadow-lg: 0 16px 48px oklch(20% 0.02 264 / .16), 0 3px 10px oklch(20% 0.02 264 / .08);
+
+    --font-ui: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
