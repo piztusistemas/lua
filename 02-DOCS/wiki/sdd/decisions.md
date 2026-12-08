@@ -408,3 +408,10 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Escollas** (AskUserQuestion): o asistente pode facer todo, PDF incluído; as pezas e o botón van as dúas cousas; primeiro o asistente; autopilot.
 - **Por que fuxía aos formularios:** o asistente non tiña ferramentas da calculadora, e as súas instrucións non a mencionaban.
 - **Reparto:** spec `asistente-calculadora` (esta). Despois, unha spec para o campo de problemas coas pezas da calculadora.
+
+## 2026-12-08 — Problemas ⇄ folla da calculadora: como se reparte o texto e os cálculos
+- **Decisión.** Na folla dun problema, o texto antes do primeiro cálculo é o enunciado e o de despois, a resolución.
+- **Cálculos.** Un cálculo vai ao enunciado se o enunciado o usa ou se xa estaba alí; vai á solución se estaba alí ou se só o usa a resolución.
+- **Reabrir.** Se a folla xa ten cambios sen volver, non se pisa: ábrese tal cal e avísase.
+- **Asistente de datos.** Xa pode escribir a solución, con cálculos de Maxima, e comprobala con `formulario_problemas_calcular`.
+- **Onde:** spec `problemas-calculadora`.
