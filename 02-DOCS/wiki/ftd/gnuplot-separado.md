@@ -1,7 +1,7 @@
 ---
 author: Martín Pardiñas
 branch: main
-status: in-progress
+status: done
 ---
 # gnuplot separado de Maxima (web e motor illado)
 
@@ -33,7 +33,7 @@ terceiros (tarefa seguinte, xa acordada).
 - [x] T1 Docker e imaxe de compilación dispoñibles — `docker images` lista `lua-maxima-wasm-build`.
 - [x] T2 gnuplot oficial compila coma programa wasm con Lua — `gnuplot.wasm` + `gnuplot.js`; un guión `plot sin(x)` con `set term svg` e outro con `set term tikz` producen ficheiro.
 - [x] T3 Peza `libgnuplot.so` propia — Maxima carga `maxima-plot` sen erro e chama a JS.
-- [~] T4 Ponte (todo menos `plot3d`, que xa fallaba antes: ver Evidence) no worker — `plot2d`, `plot3d`, `implicit_plot`, `contour_plot`, `draw2d`, `draw3d` dan SVG e TikZ (test Go co Maxima integrado ou proba na web).
+- [x] T4 Ponte no worker — `plot2d`, `plot3d`, `implicit_plot`, `contour_plot`, `draw2d`, `draw3d` dan SVG e TikZ (test Go co Maxima integrado ou proba na web).
 - [x] T5 Construción (`compilar.sh`/`make web`) xera os novos ficheiros; xa non se distribúe o gnuplot modificado.
 - [x] T6 Probado na web (Chrome): `plot2d(sin(x),[x,-5,5])` na calculadora e Xerar co PDF.
 - [x] T7 Suites verdes (Go `lua/lua`, `edicion`, vitest); peso da web medido.
@@ -59,5 +59,7 @@ terceiros (tarefa seguinte, xa acordada).
 - Revisión (`rsc risk` tier 1, revisor de corrección de contexto novo): 5 achados, ningún bloqueante. Arranxados 4: (1) unha excepción na ponte xa non atravesa Maxima (try/catch, devolve 1 e avisa); (2) se gnuplot falla non se trae a imaxe a medias; (3) un guión novo («reset») ou un `draw` baleiran ordes que quedasen dunha gráfica sen pechar; (4) gnuplot.js e gnuplot.wasm entran no hash `?v=` e o worker pídeos con el. Non arranxado, intencionado: `xy2(z)` lese coma función (igual ca `ab2(x)`).
 - Despois dos arranxos (web, `?v=1d5ef16d8a`): `plot2d` (1 e 2 curvas), paramétrica, discreta, `implicit_plot`, `contour_plot`, `draw2d`, `draw3d` dan SVG; `plot2d` cun `set bogus` dá erro claro e **a sesión segue viva** (as seguintes debuxan).
 
+- T4 `plot3d` (fallo anterior a esta mudanza, arranxado): `edicion/cas/process.go` `readUntil` buscaba o marcador en todo o lido despois de cada byte (cadrático). O SVG dun plot3d (~520 KB) lese pola saída de Maxima na web e pasaba dos 20 s de `tempoMaxima`: Lúa mataba a sesión («session is closed» despois). Medido en Go nativo: 200 KB en 219 ms → 0,76 ms co arranxo (`HasSuffix`). Proba nova `TestReadUntilLinealEnSaidasGrandes` (2 MB < 2 s): falla co código vello (21,6 s) e pasa co novo (0,01 s). Na web: `plot3d(x*y,…)` 0,9 s e `plot3d(sin(sqrt(x^2+y^2)),…)` 0,6 s, SVG correcto (captura revisada); `edicion` e `lua/lua` en verde.
+
 ## Next
-Á parte (fóra deste FTD): o fallo de `plot3d` na web (xa estaba antes), e a ligazón ao código fonte + ficheiro de licenzas de terceiros (acordado).
+Feito. Á parte: a ligazón ao código fonte e o ficheiro de licenzas de terceiros (acordado). Sen commit ata que o usuario o pida.
