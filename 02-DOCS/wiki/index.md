@@ -21,6 +21,7 @@ topic: index
 | Spec: calculadora ao estilo de CalcMe, con Maxima e Python (approved) | [sdd/specs/calculadora.md](sdd/specs/calculadora.md) · [plan](sdd/plans/calculadora.md) |
 | Spec: calculadora con deseño propio (approved in autopilot) | [sdd/specs/calculadora-deseno.md](sdd/specs/calculadora-deseno.md) |
 | Spec: calculadora con variantes, PDF de alumno e profesor, paso a problemas (approved in autopilot) | [sdd/specs/calculadora-variantes.md](sdd/specs/calculadora-variantes.md) · [progreso](sdd/progress/calculadora-v2.md) · [verificación](sdd/verifications/calculadora-v2-2026-12-08.md) |
+| Spec: o asistente traballa na calculadora (approved in autopilot) | [sdd/specs/asistente-calculadora.md](sdd/specs/asistente-calculadora.md) · [plan](sdd/plans/asistente-calculadora.md) · [progreso](sdd/progress/asistente-calculadora.md) · [verificación](sdd/verifications/asistente-calculadora-2026-12-08.md) |
 | FTD: aviso de progreso da primeira carga | [ftd/calculadora-progreso-carga.md](ftd/calculadora-progreso-carga.md) |
 | Spec: plataforma de módulos — illados, portables, con documento e servizos; a calculadora coma módulo (verified) | [sdd/specs/plataforma-modulos.md](sdd/specs/plataforma-modulos.md) · [plan](sdd/plans/plataforma-modulos.md) |
 | Facer módulos para Lúa (guía para autores e API `/v1`) | [modulos-web.md](modulos-web.md) |

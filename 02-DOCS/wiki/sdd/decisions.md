@@ -400,3 +400,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
   - Spec `calculadora-deseno`.
   - Spec `calculadora-variantes`.
 - **Consecuencia.** Supera a decisión do 2026-12-07 («ao estilo de CalcMe») no que respecta á estrutura.
+
+## 2026-12-08 — Asistente na calculadora e problemas coas pezas da calculadora
+- **Pedido do usuario:**
+  - que o asistente faga desde a Calculadora o PDF de preguntas e solucións, sen crear un formulario;
+  - que o campo «Problemas» dos formularios use as pezas da calculadora e teña un botón «Editar na calculadora».
+- **Escollas** (AskUserQuestion): o asistente pode facer todo, PDF incluído; as pezas e o botón van as dúas cousas; primeiro o asistente; autopilot.
+- **Por que fuxía aos formularios:** o asistente non tiña ferramentas da calculadora, e as súas instrucións non a mencionaban.
+- **Reparto:** spec `asistente-calculadora` (esta). Despois, unha spec para o campo de problemas coas pezas da calculadora.
