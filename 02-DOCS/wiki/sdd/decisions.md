@@ -415,3 +415,10 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Reabrir.** Se a folla xa ten cambios sen volver, non se pisa: ábrese tal cal e avísase.
 - **Asistente de datos.** Xa pode escribir a solución, con cálculos de Maxima, e comprobala con `formulario_problemas_calcular`.
 - **Onde:** spec `problemas-calculadora`.
+
+## 2026-12-09 — Enunciado WYSIWYG: texto e fórmulas na mesma caixa
+- **Pedido do usuario:** o enunciado non se ve con notación matemática; quere as iconas e os atallos da calculadora e escribir texto ou fórmulas indistintamente.
+- **Escollas** (AskUserQuestion): WYSIWYG na mesma caixa (non só barra sobre o textarea); só o enunciado; negriña e cursiva reais; a vista de debaixo queda sempre; autopilot.
+- **Como:** a caixa é `contenteditable` e le o DOM de volta a Markdown en cada cambio (constitución 3.3). As fórmulas en repouso son KaTeX; ao entrar nelas pasan a MathLive (un só vivo por caixa). Unha fórmula sen tocar garda o seu texto orixinal, así que abrir e gardar non cambia nada.
+- **Desfacer propio** (Markdown + cursor), porque o do navegador rompe ao tocar o DOM á man. «Ver o texto» devolve o textarea de antes.
+- **Onde:** spec e plan `enunciado-wysiwyg`; `formularios/enunciado-modelo.js` e `enunciado-editor.js`.
