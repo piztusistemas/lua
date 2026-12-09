@@ -52,6 +52,10 @@ topic: index
 | Protocolo de proba con docentes (deseño) | [sdd/analysis/deseno-proba-docentes.md](sdd/analysis/deseno-proba-docentes.md) |
 | Plan: Buxo no idioma de Lúa (draft) | [sdd/plans/buxo-idiomas.md](sdd/plans/buxo-idiomas.md) |
 | Plan: mensaxes frecuentes, coa lista de 74 (draft) | [sdd/plans/mensaxes-go-idiomas.md](sdd/plans/mensaxes-go-idiomas.md) |
+| Spec: enunciado WYSIWYG | [sdd/specs/enunciado-wysiwyg.md](sdd/specs/enunciado-wysiwyg.md) |
+| Plan: enunciado WYSIWYG | [sdd/plans/enunciado-wysiwyg.md](sdd/plans/enunciado-wysiwyg.md) |
+| Spec: formularios con Markdown e LaTeX | [sdd/specs/formularios-latex-markdown.md](sdd/specs/formularios-latex-markdown.md) |
+| Plan: formularios con Markdown e LaTeX | [sdd/plans/formularios-latex-markdown.md](sdd/plans/formularios-latex-markdown.md) |
 | Análise: mensaxes-go-idiomas (PASS) | [sdd/analysis/mensaxes-go-idiomas.md](sdd/analysis/mensaxes-go-idiomas.md) |
 | Análise: buxo-idiomas (PASS) | [sdd/analysis/buxo-idiomas.md](sdd/analysis/buxo-idiomas.md) |
 | Arquitectura: pezas, paquetes, ferramentas externas, versións | [arquitectura.md](arquitectura.md) |

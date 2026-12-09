@@ -422,3 +422,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Como:** a caixa é `contenteditable` e le o DOM de volta a Markdown en cada cambio (constitución 3.3). As fórmulas en repouso son KaTeX; ao entrar nelas pasan a MathLive (un só vivo por caixa). Unha fórmula sen tocar garda o seu texto orixinal, así que abrir e gardar non cambia nada.
 - **Desfacer propio** (Markdown + cursor), porque o do navegador rompe ao tocar o DOM á man. «Ver o texto» devolve o textarea de antes.
 - **Onde:** spec e plan `enunciado-wysiwyg`; `formularios/enunciado-modelo.js` e `enunciado-editor.js`.
+
+## 2026-12-09 — Formularios con Markdown e LaTeX
+- **Pedido do usuario:** que se poida encher un formulario con código LaTeX ou Markdown e que Lúa o compile ben ao xerar.
+- **Escollas** (AskUserQuestion): o LaTeX cru detéctase só; todos os campos de texto (longo, curto e celas), completo; se un anaco non compila, sae coma texto e avísase; autopilot.
+- **Como:** `parseMarkdownFormulario` (só formularios) engade táboas, código e LaTeX cru ao analizador de sempre; o cronograma e as actas non cambian. Cada anaco cru vai entre marcas `%LUACRU n`; se o PDF non compila, búscase o anaco no log, sae coma texto e vólvese compilar (máx. 4 + 1).
+- **Seguridade (constitución 5.3):** os comandos que len ou escriben ficheiros ou cambian os catcodes (`\input`, `\write`, `\catcode`, `\usepackage`…) nunca van crus: saen coma texto cun aviso.
+- **Fóra:** DOCX, ODT e MD quedan coma estaban; os enunciados dos problemas seguen co seu camiño.
+- **Onde:** spec e plan `formularios-latex-markdown`; `lua/lua/formulario_marcado.go`.
