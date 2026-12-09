@@ -43,3 +43,8 @@ status: autopilot
 ## Límites coñecidos
 - Un comando que existe pero se usa mal (p. ex. `\frac{1}` en texto) pode desactivar o anaco equivocado se o log non nomea ningún comando; despois de 4 intentos todos os anacos crus saen coma texto, así que o PDF sae igual.
 - A vista previa HTML do formulario non compón LaTeX cru: vese o texto tal cal.
+
+## Documento LaTeX enteiro nun campo (2026-12-09, informe do usuario)
+- **Fallo:** un documento completo (`\documentclass`, `\usepackage`, `\begin{document}`…) saía todo coma texto, porque eses comandos están na lista de bloqueados.
+- **Arranxo:** se un campo ten `\begin{document}`, Lúa usa o corpo co seu propio preámbulo. Garda `\title`, `\author` e `\date` (para `\maketitle`) e avisa do que ignora (`\documentclass` e os paquetes).
+- **Probas:** `TestLatexFormularioDocumentoCompleto` e `TestCompilarFormularioDocumentoCompleto` (xelatex + pdftotext), co texto do usuario; os dous fallaban antes. Web: o mesmo texto dá o PDF co título, as seccións e a lista.

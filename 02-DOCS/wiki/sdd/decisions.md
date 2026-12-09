@@ -430,3 +430,4 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Seguridade (constitución 5.3):** os comandos que len ou escriben ficheiros ou cambian os catcodes (`\input`, `\write`, `\catcode`, `\usepackage`…) nunca van crus: saen coma texto cun aviso.
 - **Fóra:** DOCX, ODT e MD quedan coma estaban; os enunciados dos problemas seguen co seu camiño.
 - **Onde:** spec e plan `formularios-latex-markdown`; `lua/lua/formulario_marcado.go`.
+- **Engadido (mesmo día):** un documento LaTeX enteiro pegado nun campo compílase co corpo e o preámbulo de Lúa; o seu preámbulo ignórase cun aviso (gárdanse `\title`, `\author` e `\date`).
