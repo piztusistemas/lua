@@ -24,6 +24,7 @@ topic: index
 | Spec: o asistente traballa na calculadora (approved in autopilot) | [sdd/specs/asistente-calculadora.md](sdd/specs/asistente-calculadora.md) · [plan](sdd/plans/asistente-calculadora.md) · [progreso](sdd/progress/asistente-calculadora.md) · [verificación](sdd/verifications/asistente-calculadora-2026-12-08.md) |
 | Spec: os problemas dos formularios coas pezas da calculadora (approved in autopilot) | [sdd/specs/problemas-calculadora.md](sdd/specs/problemas-calculadora.md) · [plan](sdd/plans/problemas-calculadora.md) · [progreso](sdd/progress/problemas-calculadora.md) · [verificación](sdd/verifications/problemas-calculadora-2026-12-08.md) |
 | FTD: formularios, do dato ao PDF sen LaTeX sen compilar | [ftd/formularios-compilacion-loop.md](ftd/formularios-compilacion-loop.md) · [verificación](sdd/verifications/formularios-compilacion-loop-2026-12-13.md) |
+| FTD: campo Problemas, que se entenda só | [ftd/problemas-usabilidade.md](ftd/problemas-usabilidade.md) |
 | FTD: «Números → variables» tamén no texto | [ftd/numeros-variables-texto.md](ftd/numeros-variables-texto.md) |
 | FTD: aviso de progreso da primeira carga | [ftd/calculadora-progreso-carga.md](ftd/calculadora-progreso-carga.md) |
 | Spec: plataforma de módulos — illados, portables, con documento e servizos; a calculadora coma módulo (verified) | [sdd/specs/plataforma-modulos.md](sdd/specs/plataforma-modulos.md) · [plan](sdd/plans/plataforma-modulos.md) |

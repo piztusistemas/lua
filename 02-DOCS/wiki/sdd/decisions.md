@@ -441,3 +441,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Intentos:** ata 25 (antes 4 + 1); só se desactiva o anaco que falla.
 - **Web:** BusyTeX dá por boa unha compilación fallada se xa saíra algunha páxina. Lúa mira o log (liña `! …`) e rexéitaa.
 - **Onde:** `ftd/formularios-compilacion-loop.md`.
+
+## 2026-12-14 — Campo Problemas: linguaxe llana e un só clic
+- **Pedido do usuario:** que o entenda calquera sen investigar, sen perder funcións nin atallos. Loop de 10 pasadas nunha copia; aceptou todas as melloras.
+- **Variables:** na pantalla xa non se chaman «variables». Son os números da pregunta: «Sempre igual» ou «Cambia». Os datos gardados non cambian (`fixa` / `variable`).
+- **Columnas:** en paralelo só se o campo ten máis de 46rem; se non, a solución vai debaixo.
+- **Nomes:** «Iteracións» pasa a «Copias»; «Desanclar», a «Ampliar».
+- **Atallos:** `problemas-contrato.test.js` comproba que seguen todos.
+- **Onde:** `ftd/problemas-usabilidade.md`.
