@@ -26,7 +26,7 @@ Pedido do usuario (2026-12-13): a zona de edición do campo numérico non é int
 - [x] Textos en gl, es, en e pt.
 - [ ] Probar os botóns de IA cun provedor configurado.
 - [ ] Probar na app de escritorio.
-- [ ] Publicar en piztu.org.
+- [x] Publicar en piztu.org (2026-12-14): ficheiros idénticos aos locais.
 
 ## Evidence
 - Contrato de funcións e atallos: `problemas-contrato.test.js`. `npx vitest run`: 967 ok. `go test ./...`: ok. `make web`: ok.
@@ -38,4 +38,4 @@ Pedido do usuario (2026-12-13): a zona de edición do campo numérico non é int
 - «Números → variables» chámase «Pasalos todos á lista» e só se ve se hai números. Quítase o aviso de que non os hai: dío a guía.
 
 ## Next
-- Publicar a web.
+- Probar a IA e a app de escritorio.

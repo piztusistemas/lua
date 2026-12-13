@@ -1,7 +1,7 @@
 ---
 author: Martín Pardiñas
 branch: main
-status: in-progress
+status: done
 ---
 # «Números → variables» tamén no texto
 
@@ -17,11 +17,11 @@ O usuario avisou de que o botón non funcionaba en piztu.org. Só convertía os 
 - [x] Conversión (`problemas-modelo.js`). Proba: `problemas-modelo.test.js`.
 - [x] Aviso e textos en gl, es, en e pt (`problemas.js`, `idiomas/`). Proba: `problemas.test.js`.
 - [x] `make web` e Chrome: de premer o botón ata o PDF.
-- [ ] Publicar en piztu.org.
+- [x] Publicar en piztu.org (2026-12-14).
 
 ## Evidence
 - Reproducido en piztu.org (2026-12-13): «Un corpo de 2 kg move 10 m en 5 s.» quedaba igual.
 - Agora: «Un corpo de {a} kg percorre {b} m en {c}s. Ver a figura 3.», e no PDF «2 kg», «7,5 m», «3s».
 
 ## Next
-- Publicar a web.
+- Nada pendente.
