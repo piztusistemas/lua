@@ -432,3 +432,12 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Onde:** spec e plan `formularios-latex-markdown`; `lua/lua/formulario_marcado.go`.
 - **Engadido (mesmo día):** un documento LaTeX enteiro pegado nun campo compílase co corpo e o preámbulo de Lúa; o seu preámbulo ignórase cun aviso (gárdanse `\title`, `\author` e `\date`).
 - **Engadido (2026-12-10):** do preámbulo dun documento enteiro gárdanse tamén as definicións (`\newcommand`, `\renewcommand`, `\providecommand`, `\newenvironment`; `\DeclareMathOperator` e `\def` simple reescríbense con `\DeclareRobustCommand`) e quítanse os comentarios. Cada fórmula `$…$` é un anaco con volta atrás (antes unha fórmula mala tumbaba o PDF), e unha orde descoñecida desactiva nun intento todos os anacos que a usan. Lúa define `\tg`, `\cotg`, `\arctg`, `\sech`, `\csch`… con `\providecommand`. Os paquetes do documento seguen ignorados (pendente: lista branca).
+
+## 2026-12-13 — Formularios: compilación do dato ao PDF
+- **Pedido do usuario:** mellorar o paso da ventá de datos á de resultados cun loop de 10 voltas, e probar en galego, español, inglés e portugués.
+- **Escollas do usuario:** entran todas as melloras propostas; ` ```latex ` segue coma código. Compílanse só ` ```{=latex} ` (marca de Pandoc) e ` ```math `.
+- **Lingua:** a do documento sácase do texto dos campos; se non está clara, a da interface. Cambia babel, os textos fixos, a data e o separador decimal. Os textos da plantilla mandan sobre todo.
+- **Paquetes:** cárganse só os que usa o texto e están instalados. Substitúe o «pendente: lista branca» do 2026-12-10.
+- **Intentos:** ata 25 (antes 4 + 1); só se desactiva o anaco que falla.
+- **Web:** BusyTeX dá por boa unha compilación fallada se xa saíra algunha páxina. Lúa mira o log (liña `! …`) e rexéitaa.
+- **Onde:** `ftd/formularios-compilacion-loop.md`.
