@@ -449,3 +449,12 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Nomes:** «Iteracións» pasa a «Copias»; «Desanclar», a «Ampliar».
 - **Atallos:** `problemas-contrato.test.js` comproba que seguen todos.
 - **Onde:** `ftd/problemas-usabilidade.md`.
+
+## 2026-12-14 — Auditoría de seguridade
+- **Pedido do usuario:** auditar Lúa e arranxar o perigoso nun loop de 5 voltas acumulativas, sen perder ningunha función.
+- **Motor das plantillas:** só `pdflatex`, `xelatex` e `lualatex`. Antes lanzábase calquera programa que puxese unha plantilla allea.
+- **Copia completa:** con clave da IA posta, o servidor e o provedor non cambian pola copia. A ruta de Maxima nunca vén dela. Os proxectos doutro equipo entran «de fóra», coma ao importalos soltos.
+- **LaTeX que le ficheiros persoais:** avisar, non bloquear, para non romper plantillas con rutas propias.
+- **Web do asistente:** compróbase a IP ao conectar, agás a través dun proxy (nos centros adoita ter enderezo privado).
+- **Dependencias:** `go 1.26.0` e `toolchain go1.26.12` nos `go.mod` (pídeo `x/net` 0.64, que pecha vulnerabilidades). Ningunha dependencia nova. A constitución 1.1 aínda di «hoxe 1.25».
+- **Onde:** `ftd/auditoria-seguridade.md`.

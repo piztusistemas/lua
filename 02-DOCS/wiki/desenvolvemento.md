@@ -13,7 +13,7 @@ topic: desenvolvemento
 
 | Ferramenta | Para que | Instalación (macOS) |
 |------------|----------|---------------------|
-| Go 1.25+ | Todo o backend | `brew install go` |
+| Go 1.26+ (baixa só a 1.26.12) | Todo o backend | `brew install go` |
 | Node 20+ e npm | Frontend (Vite, vitest) | `brew install node` |
 | Task | Tarefas de Wails v3 | `brew install go-task` |
 | `wails3` | Lúa, Buxo e o instalador | `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` |
