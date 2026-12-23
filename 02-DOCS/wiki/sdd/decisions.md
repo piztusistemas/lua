@@ -475,3 +475,10 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **A copia traducida só existe para amosar ou xerar.** Nunca se garda.
 - **Web:** só se descarga o dicionario do idioma en uso, o wasm leva só os textos do Go e a Calculadora descárgase ao abrila. Descarga inicial: 8.321.572 → 7.696.472 bytes (−7,5 %).
 - **Queda fóra:** varios erros de validación do deseñador seguen só en galego.
+
+### Fase 2 — pechar un módulo sen perder nada, e gardar só o que cambia
+- **Peche:** Lúa manda `gardar`, agarda a confirmación ata 5 s e, se falla ou non chega, pregunta. Un módulo antigo non confirma: ten 1,2 s e agárdase polo que estea a escribir.
+- **Revisión = pegada do contido**, non un contador. Un contador obrigaría a que todos os que escriben (editor, asistente, importación) o levasen; coa pegada, calquera cambio nótase só.
+- **`POST …/datos/{f}/cambios`:** cambios por ruta, todos ou ningún, e 409 se os datos cambiaron.
+- **O `PUT` de sempre segue sen revisión obrigatoria**, e a que veña no corpo ignórase: os módulos antigos devolven o que leron, con ela dentro, e deixarían de gardar.
+- **Kit versión 3:** `datos.abrir()` calcula as diferenzas, así un módulo non ten que facer nada para gardar só o que cambia.
