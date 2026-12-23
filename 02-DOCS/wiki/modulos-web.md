@@ -216,13 +216,69 @@ const { pdf, avisos } = await lua.informes.pdf({ latex: '\\section{Ola} $x^2$', 
   (rutas absolutas e `..`) e non se pode illar. Na web compila sempre
   (BusyTeX corre no navegador, sen acceso a nada).
 
+## O editor dun formulario
+
+Un formulario pode declarar o módulo co que se edita:
+
+```json
+{"id": "inventario", "nome": "Inventario", "moduloEditor": "editor_inventario",
+ "capacidades": ["modulo_editor"], "campos": ["…"]}
+```
+
+- **Escollelo:** deseñador → pestana **Formulario** → «Editor propio». A sección
+  só sae se hai algún módulo instalado sen documento propio.
+- **Abrilo:** o formulario amosa **Abrir no editor**. Lúa garda o que haxa en
+  pantalla, pregunta os permisos se aínda non se decidiron, abre o módulo e, ao
+  pechalo, volve ler os datos.
+- **Que documento:** o módulo recibe `lua.info.abrir`, que é `null` se se abriu
+  desde a xanela Módulos:
+
+```js
+const lua = await PiztuModulo.conectar()
+// {proxecto: {id: "aula-12", nome: "Aula 12"}, formulario: "inventario"}
+const a = lua.info.abrir
+const doc = a && await lua.datos.abrir(a.proxecto.id, a.formulario)
+```
+
+- **Un módulo antigo**, que non mira `abrir`, tamén vale: en `GET /proxectos` o
+  proxecto aberto leva `"activo": true`.
+- **Se o módulo non está instalado,** o formulario úsase coma sempre e o botón
+  ofrece engadilo.
+- O módulo segue **illado** e cos permisos que lle dea quen o usa. Declaralo nun
+  formulario non lle concede nada.
+
 ## Viaxar co proxecto
 
-Un `.lua` leva dentro os módulos dos documentos que trae
-(`modulos/<id>.html`). Ao meter o `.lua` noutra Lúa, o usuario ve cada módulo
-co seu estado (novo, versión nova, igual, de Lúa) e os permisos que pide, e
-**escolle** cales instalar. Os **módulos de Lúa** (a calculadora) non viaxan:
-cada Lúa trae os seus, e un `.lua` non pode substituílos.
+Un `.lua` leva dentro os módulos que usan os seus proxectos: os que teñen
+documento propio e os que son editores dalgún formulario (tamén se o formulario
+vai só). Ao metelo noutra Lúa, o usuario ve cada módulo co seu estado (novo,
+versión nova, igual, de Lúa) e os permisos que pide, e **escolle** cales
+instalar. Tamén ao actualizar un formulario que xa tiña. Se o módulo pide
+`datos.produccion`, os seus permisos pregúntanse ao abrilo por primeira vez.
+Os **módulos de Lúa** (a calculadora) non viaxan: cada Lúa trae os seus, e un
+`.lua` non pode substituílos.
+
+**Onde vai no ficheiro.** O `.lua` é un zip:
+
+```
+manifest.json
+proxectos/<id>/…                 proxecto.json, formularios/*.json, datos/*.json
+formularios/<id>.json            formularios soltos da biblioteca
+modulos/<id do módulo>.html      un HTML por módulo, ata 8 MB
+```
+
+`manifest.json` ten que nomear cada módulo; un HTML que non estea nesta lista
+ignórase:
+
+```json
+{"formato": "lua-paquete", "version": 1,
+ "capacidades": ["formulas", "modulo_editor"],
+ "modulos": [{"id": "editor_inventario", "nome": "Editor de inventario", "version": "1.2.0"}]}
+```
+
+O `id` ten que ser o mesmo en tres sitios: o nome do ficheiro, o manifesto e a
+ficha `piztu-modulo` do HTML. Se non coincide, Lúa avisa e non ofrece instalalo.
+Nun documento `.json` solto, o HTML vai no campo `modulo`.
 
 ## Instalar e probar
 

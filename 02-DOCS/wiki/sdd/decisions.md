@@ -482,3 +482,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **`POST …/datos/{f}/cambios`:** cambios por ruta, todos ou ningún, e 409 se os datos cambiaron.
 - **O `PUT` de sempre segue sen revisión obrigatoria**, e a que veña no corpo ignórase: os módulos antigos devolven o que leron, con ela dentro, e deixarían de gardar.
 - **Kit versión 3:** `datos.abrir()` calcula as diferenzas, así un módulo non ten que facer nada para gardar só o que cambia.
+
+### Fase 3 — un formulario di co que módulo se edita
+- **`moduloEditor`** (o id do módulo) e capacidade `modulo_editor`. O formulario segue sendo o dono dos datos: sen o módulo úsase coma sempre.
+- **Contexto:** Lúa pásalle ao módulo `abrir` (proxecto e formulario). Os módulos antigos seguen valendo, porque a lista de proxectos di cal é o activo.
+- **Viaxa no `.lua`**, tamén se o formulario vai só ou nun `.json`. Instálase só se quen o recibe acepta.
+- **Datos reais:** un módulo que pide `datos.produccion` queda instalado sen permisos ata que se abre. Antes, aceptar un `.lua` concedíaos todos.
+- **Arranxo:** ao actualizar un formulario co seu `.lua` novo, os módulos marcados non se instalaban.
+- **O deseñador non medra:** «Editor propio» só sae se hai algún módulo instalado que poida selo.
