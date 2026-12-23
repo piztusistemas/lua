@@ -27,6 +27,7 @@ topic: index
 | Spec: calculadora con variantes, PDF de alumno e profesor, paso a problemas (approved in autopilot) | [sdd/specs/calculadora-variantes.md](sdd/specs/calculadora-variantes.md) · [progreso](sdd/progress/calculadora-v2.md) · [verificación](sdd/verifications/calculadora-v2-2026-12-08.md) |
 | Spec: o asistente traballa na calculadora (approved in autopilot) | [sdd/specs/asistente-calculadora.md](sdd/specs/asistente-calculadora.md) · [plan](sdd/plans/asistente-calculadora.md) · [progreso](sdd/progress/asistente-calculadora.md) · [verificación](sdd/verifications/asistente-calculadora-2026-12-08.md) |
 | Spec: os problemas dos formularios coas pezas da calculadora (approved in autopilot) | [sdd/specs/problemas-calculadora.md](sdd/specs/problemas-calculadora.md) · [plan](sdd/plans/problemas-calculadora.md) · [progreso](sdd/progress/problemas-calculadora.md) · [verificación](sdd/verifications/problemas-calculadora-2026-12-08.md) |
+| FTD: informe de «Crear con IA», tres preguntas | [ftd/informe-tres-preguntas.md](ftd/informe-tres-preguntas.md) |
 | FTD: formularios, do dato ao PDF sen LaTeX sen compilar | [ftd/formularios-compilacion-loop.md](ftd/formularios-compilacion-loop.md) · [verificación](sdd/verifications/formularios-compilacion-loop-2026-12-13.md) |
 | FTD: auditoría de seguridade | [ftd/auditoria-seguridade.md](ftd/auditoria-seguridade.md) |
 | FTD: campo Problemas, que se entenda só | [ftd/problemas-usabilidade.md](ftd/problemas-usabilidade.md) |

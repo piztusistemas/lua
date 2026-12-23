@@ -191,3 +191,4 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 - **2026-12-23** — Petición do usuario: o botón pasa á barra da esquerda, debaixo de Módulos, coma un logo de cor. A petición pide a resposta nun só cadro para copiar, e os debuxos e esquemas en LaTeX (TikZ ou circuitikz).
 - **2026-12-23** — Petición do usuario: os exercicios levan un esquema sinxelo do enunciado sempre que axude, sen pedilo. Os exemplos de «Usar un exemplo» son máis completos e piden debuxos.
 - **2026-12-23** — Petición do usuario: o botón pasa ao comezo da barra de arriba, co texto «Crear con IA». Sen proxectos, as tres tarxetas saen no inicio. No paso 3 vense os catro chats e a petición enteira («Ver o texto»).
+- **2026-12-23** — Petición do usuario: o informe pregunta a páxina, os datos e que comprobar ([detalle](../../ftd/informe-tres-preguntas.md)). Substitúe o paso que empezaba por pegar a táboa.
