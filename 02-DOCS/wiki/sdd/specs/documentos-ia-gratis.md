@@ -6,12 +6,12 @@ tags: [sdd, spec, ia, formularios, datos, web]
 timestamp: 2026-12-23T14:30:00Z
 topic: sdd
 slug: documentos-ia-gratis
-status: draft (entrega 0 autorizada polo usuario o 2026-12-23; o resto agarda polo resultado)
+status: aprobada en piloto automático (2026-12-23), non punto por punto · entregas 1 e 2 feitas na web; faltan as probas con persoas e nos chats reais
 ---
 
 # Spec — Documentos con calquera IA gratuíta, sen API
 
-> Slug: `documentos-ia-gratis` · Status: draft · Creada: 2026-12-23
+> Slug: `documentos-ia-gratis` · Status: aprobada en piloto automático · Creada: 2026-12-23
 > Inherits: [constitution](../constitution.md) v1.2.1 (3.2 catro idiomas; 5.2 datos no equipo; 6.1 teclado; 6.2 erros que din que facer; 7.1 nada bloquea; 8.2 axuda)
 > Relacionadas: [asistente de datos con web e gráficos](../../ftd/asistente-datos-web-graficos.md), [trasladar](trasladar.md), [exemplos-web](exemplos-web.md)
 
@@ -187,3 +187,4 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 ## Revisions
 - **2026-12-23** — O usuario fixa a sinxeleza como prioridade (mestres e primeiros cursos da ESO, pouca soltura coas TIC). Cambios: catro pantallas cunha soa pregunta; «Á medida» deixa de ser unha opción visible; fóra os campos de nivel, materia e cantidade, a escolla da fonte e a das columnas; exemplo listo en cada tipo; «Compartir coa clase»; proba con 5 persoas como criterio.
 - **2026-12-23** — Respostas do usuario: as 36 probas pásaas el, aos poucos, e se a idea falla elimínase. O PDF non di nada da IA nin leva avisos: só o informe pedido. As probas fanse con [`proba-ia/proba-ia.html`](../../../../proba-ia/proba-ia.html).
+- **2026-12-23** — Feitas as entregas 1 e 2. Cambios: o botón é da lista de proxectos, non un módulo (un módulo corre illado, sen portapapeis, e habería que instalalo). ChatGPT vai no botón grande a primeira vez: deixa usar o chat sen conta. A corrección cópiase para pegar no mesmo chat, sen abrir outro. Se a IA non atopa os datos, Lúa propón pegar unha táboa. A IA ten un sitio (AVISO) para dicir as súas dúbidas: sae na pantalla, nunca no PDF. «Compartir coa clase» garda o `.lua` cun só clic. As respostas de proba pasaron de 36 feitas a man a 59 reais (58 de Claude, 1 de Gemini); ChatGPT e DeepSeek seguen sen probar.

@@ -519,3 +519,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **O PDF non menciona a IA nin leva avisos** (decisión do usuario). As advertencias quedan na pantalla.
 - **Entrega 0:** `proba-ia/proba-ia.html`, unha páxina solta coas nove peticións e un comprobador. Seguimos se 33 das 36 probas valen; se non, elimínase.
 - **A resposta pídese en texto con títulos, non en JSON:** o LaTeX leva barras invertidas e en JSON rompe con facilidade. Os números con nome van coma `[[a]]`, para non confundilos coas chaves de LaTeX. A liña `=== FIN` di se a resposta chegou enteira.
+
+## 2026-12-23 — Crear con IA gratis, feito (Lúa 26.12.2)
+- **Un botón na lista de proxectos, non un módulo:** un módulo corre illado, sen portapapeis nin ligazóns, e habería que instalalo antes.
+- **O motor é Go e a pantalla só pregunta:** as contas da IA pasan por un avaliador propio (aritmética, raíz, mcd, mcm e fraccións). Nunca chegan a Maxima.
+- **Un nome repetido en NÚMEROS e en CONTAS:** vale a conta.
+- **As IA sen busca dan cifras «de memoria».** A petición pídelles que o digan en AVISO. Sae na pantalla, nunca no documento.
+- **Fraccións a tamaño completo nestes documentos,** e con aire entre liñas se hai algunha. Os demais documentos non cambian de interliñado.
+- **Efectos nos documentos que xa había:** os negativos van entre parénteses nas fórmulas; en inglés, punto decimal; os gráficos de liñas con moitos puntos saltan etiquetas.
