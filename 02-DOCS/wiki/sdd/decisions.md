@@ -530,3 +530,14 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **O botón vai na barra da esquerda, debaixo de Módulos** (petición do usuario: na lista de proxectos tiña demasiado protagonismo). Sen texto; o nome sae ao pasar por riba.
 - **Debuxos da IA en LaTeX:** van soltos no texto, entre `\begin{tikzpicture}` e `\end{tikzpicture}`. Descartado un bloque con comiñas dentro da resposta: partiría o cadro que se copia. Lúa revísaos antes: fóra o que le ficheiros, chama a programas ou define ordes.
 - **Un esquema en cada exercicio que o admita:** a petición pídeo por defecto, cos datos e un «?» no que se busca, nunca coa solución. Onde non achega nada (unha ecuación solta, gramática), non se pon. O modelo da petición xa leva un debuxo, porque a IA imita o modelo.
+
+## 2026-12-23 — Interface para quen abre Lúa por primeira vez
+- **Dúas entradas de IA, separadas:** o Asistente (con clave) edita o proxecto aberto; «Crear con IA» (sen clave) crea contido novo. A segunda pasa ao comezo da barra de arriba, cun botón neutro coma os demais. Substitúe o sitio debaixo de Módulos.
+- **Sen proxectos,** o panel dereito ofrece as tres tarxetas de «Crear con IA»; son as mesmas do paso 1.
+- **Semente, Copias e Solucións** van nunha franxa propia: na barra non collían nunha soa fila.
+- **A barra non se parte:** nas xanelas estreitas quedan as iconas. Cun proxecto aberto pasa antes, porque hai máis botóns. A menos de 640 px agóchase o estado.
+- **Trasladar chámase «Importar / Exportar»,** coas lapelas «Exportar» e «Importar». Por dentro (código, claves e ficheiros) segue sendo `trasladar`.
+- **Biblioteca baleira:** «Crear formulario» só cun proxecto aberto, porque un formulario vai sempre dentro dun.
+- **«Crear con IA» ten altura fixa** e só se despraza o contido: cunha altura mínima, o gráfico dos datos aínda movía os botóns.
+- **O Rexistro** sae con erros ou avisos. Velo sempre é unha opción do equipo (`localStorage`), non dos proxectos.
+- **Verificación:** [interface-primeira-vez](verifications/interface-primeira-vez-2026-12-23.md).
