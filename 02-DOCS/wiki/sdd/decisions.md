@@ -516,3 +516,6 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Informes con datos:** primeiro os datos, despois as contas de Lúa e ao final o texto da IA. Unha IA gratuíta pode inventar cifras.
 - **Fontes desde a web:** o INE e Eurostat permiten lectura directa; datosclima.es non.
 - **Manda a sinxeleza** (petición do usuario: mestres e primeiros cursos da ESO). Unha pregunta e un botón por pantalla, sen opcións previas. En 1.º e 2.º o docente crea e comparte; o alumnado non precisa conta. Dáse por bo se 4 de 5 persoas sen soltura o rematan en 5 minutos e sen axuda.
+- **O PDF non menciona a IA nin leva avisos** (decisión do usuario). As advertencias quedan na pantalla.
+- **Entrega 0:** `proba-ia/proba-ia.html`, unha páxina solta coas nove peticións e un comprobador. Seguimos se 33 das 36 probas valen; se non, elimínase.
+- **A resposta pídese en texto con títulos, non en JSON:** o LaTeX leva barras invertidas e en JSON rompe con facilidade. Os números con nome van coma `[[a]]`, para non confundilos coas chaves de LaTeX. A liña `=== FIN` di se a resposta chegou enteira.

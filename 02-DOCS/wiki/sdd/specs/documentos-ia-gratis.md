@@ -6,7 +6,7 @@ tags: [sdd, spec, ia, formularios, datos, web]
 timestamp: 2026-12-23T14:30:00Z
 topic: sdd
 slug: documentos-ia-gratis
-status: draft
+status: draft (entrega 0 autorizada polo usuario o 2026-12-23; o resto agarda polo resultado)
 ---
 
 # Spec — Documentos con calquera IA gratuíta, sen API
@@ -43,7 +43,7 @@ Prioridade fixada polo usuario: isto é para mestres e alumnado dos primeiros cu
 - Vale o mesmo camiño para tres cousas: **exercicios**, **apuntamentos** (ou documentación) e **informe con datos**.
 - Unha persoa sen soltura coas TIC remátao á primeira e sen axuda.
 - O usuario non ve nunca formatos técnicos nin ten que entender un erro da IA.
-- Nun informe con datos, as contas e os gráficos fainos Lúa, e sábese de onde sae cada dato.
+- Nun informe con datos, as contas e os gráficos fainos Lúa.
 - Funciona igual no escritorio e na web.
 
 ## Non-goals / out of scope
@@ -92,9 +92,11 @@ Unha IA gratuíta pode inventar cifras. Por iso a orde é: **datos → contas de
 2. **Lúa fai o resto soa:** recoñece as columnas, calcula media, máximo, mínimo e tendencia, e debuxa o gráfico. Ensina o gráfico e pregunta só: «É isto?». Se faltan anos, dío.
 3. **A petición á IA xa leva esas cifras** e pídelle só que as explique.
 4. **Ao pegar a resposta, Lúa revisa os números.** Os que non saen dos datos quedan marcados en amarelo: «Esta cifra non sae dos teus datos».
-5. O informe remata coa fonte, a data e a táboa. Lúa pregunta unha soa vez «De onde os sacaches?»; se non se contesta, o informe pon «Fonte sen indicar».
+5. O informe leva o que a persoa pediu, os gráficos e a táboa. Se dixo de onde saen os datos, tamén a fonte.
 
-Quen non teña datos preme «Non teño datos»: a IA búscaos, e o informe leva o aviso «Datos traídos por unha IA: compróbaos» ata que alguén os confirme.
+**O PDF non leva avisos nin mencións á IA** (decisión do usuario). Todo o que Lúa teña que advertir dío na pantalla, antes de crear o documento.
+
+Quen non teña datos preme «Non teño datos»: a IA búscaos, e a pantalla di: «Datos traídos por unha IA: compróbaos».
 
 **O exercicio de Vimianzo** é o exemplo desta opción: ao premer «Usar un exemplo», a táboa de 2000–2025 xa está posta. A clase pode facelo enteiro sen buscar nada. Despois, cada grupo repíteo pegando a táboa doutra estación.
 
@@ -156,8 +158,9 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 - Given unha táboa con coma decimal, When se pega, Then os números lense ben.
 - Given unha táboa cun ano que falta, When se analiza, Then Lúa nomea ese ano e non o inventa.
 - Given unha resposta cunha cifra que non está nos datos nin nas contas, When se pega, Then esa cifra sae marcada antes de crear o informe.
-- Given datos traídos pola IA e sen confirmar, When se xera o PDF, Then leva o aviso de comprobalos.
-- Given calquera informe con datos, When se xera, Then inclúe a data e a fonte, ou «Fonte sen indicar» se non se contestou.
+- Given datos traídos pola IA, When se pega a resposta, Then a pantalla pide comprobalos.
+- Given calquera documento creado así, When se xera o PDF, Then non leva ningún aviso nin mención á IA que a persoa non pedise.
+- Given un informe con datos do que se dixo a fonte, When se xera, Then a fonte aparece.
 
 **Antes de construír a pantalla**
 - Given as peticións dos tres tipos, When se proban en ChatGPT, Gemini, Claude e DeepSeek gratuítos con tres temas cada unha (36 probas), Then polo menos 33 entran á primeira ou cunha soa corrección. Se non chega, revísase a petición antes de seguir.
@@ -171,8 +174,6 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 | **3** | Rúbricas e fichas con subtáboas; fontes públicas directas (INE) | O máis variable |
 
 ## Points to clarify
-- **pregunta abierta** — ¿Debe o documento dicir ao pé «Feito con axuda dunha IA»? Recomendación: si, posto por defecto e fácil de quitar.
-- **pregunta abierta** — ¿Quen fai as 36 probas? Precisan as contas gratuítas do usuario. Recomendación: preparar as peticións e unha folla de resultados, e que as pase Martín ou un grupo de alumnado.
 - **pregunta abierta** — ¿Que IA sae no botón grande a primeira vez? Recomendación: a que mellor saia nas 36 probas.
 - **suposición tomada** — unha parte do alumnado de 1.º e 2.º non pode ter conta por idade. *Base:* estes servizos poñen idade mínima e cambia entre eles; hai que ler as condicións vixentes antes de publicar. *Riesgo:* se un permite o uso sen conta, podería ir no botón grande.
 - **suposición tomada** — os servizos son ChatGPT, Gemini, Claude e DeepSeek («DeepSearch» na petición orixinal). *Base:* o nome máis parecido. *Riesgo:* só cambia un botón.
@@ -185,3 +186,4 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 
 ## Revisions
 - **2026-12-23** — O usuario fixa a sinxeleza como prioridade (mestres e primeiros cursos da ESO, pouca soltura coas TIC). Cambios: catro pantallas cunha soa pregunta; «Á medida» deixa de ser unha opción visible; fóra os campos de nivel, materia e cantidade, a escolla da fonte e a das columnas; exemplo listo en cada tipo; «Compartir coa clase»; proba con 5 persoas como criterio.
+- **2026-12-23** — Respostas do usuario: as 36 probas pásaas el, aos poucos, e se a idea falla elimínase. O PDF non di nada da IA nin leva avisos: só o informe pedido. As probas fanse con [`proba-ia/proba-ia.html`](../../../../proba-ia/proba-ia.html).
