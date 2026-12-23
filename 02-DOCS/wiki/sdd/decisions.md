@@ -508,3 +508,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **«Sobre Lúa»** di que é Lúa, a versión e o novo dela; a licenza vai pregada. As liñas de «Novo nesta versión» (`about.novo.*`) cámbianse en cada publicación.
 - **Arranxo:** a versión amósase tamén antes de comprobar se hai outra, e na web.
 - **Rexistro do traballo:** `02-DOCS/raw/worklog/2026-12-23-ferramentas-profesionais.md`.
+
+## 2026-12-23 — Documentos con IA gratuíta, sen API (spec en borrador)
+- **Spec:** [documentos-ia-gratis](specs/documentos-ia-gratis.md). Sen código.
+- **Proposta:** copiar unha petición, pegala en calquera chat e pegar a resposta en Lúa. Descartados un `.lua` modelo (é un ficheiro comprimido), un `.html` modelo (a IA tería que programar) e un aplicativo á parte.
+- **Alcance pedido polo usuario:** non só exercicios; tamén apuntamentos, documentación e informes con datos públicos.
+- **Informes con datos:** primeiro os datos, despois as contas de Lúa e ao final o texto da IA. Unha IA gratuíta pode inventar cifras.
+- **Fontes desde a web:** o INE e Eurostat permiten lectura directa; datosclima.es non.
+- **Manda a sinxeleza** (petición do usuario: mestres e primeiros cursos da ESO). Unha pregunta e un botón por pantalla, sen opcións previas. En 1.º e 2.º o docente crea e comparte; o alumnado non precisa conta. Dáse por bo se 4 de 5 persoas sen soltura o rematan en 5 minutos e sen axuda.

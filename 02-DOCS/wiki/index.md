@@ -20,6 +20,7 @@ topic: index
 | Spec: formularios avanzados e módulos abertos (clarified, P0 feito) | [sdd/specs/formularios-avanzados.md](sdd/specs/formularios-avanzados.md) · [plan](sdd/plans/formularios-avanzados.md) |
 | Spec: ferramentas profesionais con moita información (approved) | [sdd/specs/ferramentas-profesionais.md](sdd/specs/ferramentas-profesionais.md) |
 | Spec: subcapítulos e datos compartidos, só estudo (proposta) | [sdd/specs/datos-compartidos.md](sdd/specs/datos-compartidos.md) |
+| Spec: documentos con calquera IA gratuíta, sen API (draft) | [sdd/specs/documentos-ia-gratis.md](sdd/specs/documentos-ia-gratis.md) |
 | Spec: calculadora ao estilo de CalcMe, con Maxima e Python (approved) | [sdd/specs/calculadora.md](sdd/specs/calculadora.md) · [plan](sdd/plans/calculadora.md) |
 | Spec: calculadora con deseño propio (approved in autopilot) | [sdd/specs/calculadora-deseno.md](sdd/specs/calculadora-deseno.md) |
 | Spec: calculadora con variantes, PDF de alumno e profesor, paso a problemas (approved in autopilot) | [sdd/specs/calculadora-variantes.md](sdd/specs/calculadora-variantes.md) · [progreso](sdd/progress/calculadora-v2.md) · [verificación](sdd/verifications/calculadora-v2-2026-12-08.md) |
