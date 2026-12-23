@@ -458,3 +458,12 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Web do asistente:** compróbase a IP ao conectar, agás a través dun proxy (nos centros adoita ter enderezo privado).
 - **Dependencias:** `go 1.26.0` e `toolchain go1.26.12` nos `go.mod` (pídeo `x/net` 0.64, que pecha vulnerabilidades). Ningunha dependencia nova. A constitución 1.1 aínda di «hoxe 1.25».
 - **Onde:** `ftd/auditoria-seguridade.md`.
+
+## 2026-12-23 — Ferramentas profesionais: fases e criterios
+- **Pedido do usuario:** que Lúa soporte ferramentas con moita información (Roque, orzamentos, é o exemplo) sen meter nada dese oficio no núcleo nin complicar o uso docente. Fases 0 a 5, unha por rama local, sen push. Autopilot ata o final.
+- **Referencia de partida:** problemas (mesma semente, 3 copias), os 8 informes de Roque, tempos con 3.000 partidas e descarga inicial da web (8,32 MB comprimida). Compróbase en cada fase.
+- **Onde:** spec `ferramentas-profesionais`; caso de proba en `proba-roque/`.
+
+### Fase 0 — o editor de columnas perdía cambios
+- **Causa real:** «+ Engadir columna», mover e quitar escribían a lista de cando se pintou a reixa. Non era a sincronización das tubaxes nin o cambio de tipo.
+- **Arranxo:** esas accións len as columnas no momento do clic. Tamén se repintan as pestanas Informes, Formulario e Probar cando a IA cambia o borrador (mesmo tipo de perda).
