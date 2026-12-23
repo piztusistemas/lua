@@ -503,3 +503,8 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Spec:** [datos-compartidos](specs/datos-compartidos.md), en estado de proposta. Sen código.
 - **Recomendación para a fondura:** táboa plana cunha columna «pai» e a lista `fillos.<columna>`. Descartado subir o límite de niveis (fondura fixa, editor ilexible) e unha táboa recursiva (obriga a cambiar todo o que percorre o esquema).
 - **Recomendación para os catálogos:** o documento garda copia das filas usadas coa súa orixe, e nunca cambia só.
+
+### Versión 26.12.1
+- **«Sobre Lúa»** di que é Lúa, a versión e o novo dela; a licenza vai pregada. As liñas de «Novo nesta versión» (`about.novo.*`) cámbianse en cada publicación.
+- **Arranxo:** a versión amósase tamén antes de comprobar se hai outra, e na web.
+- **Rexistro do traballo:** `02-DOCS/raw/worklog/2026-12-23-ferramentas-profesionais.md`.
