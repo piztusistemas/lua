@@ -490,3 +490,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Datos reais:** un módulo que pide `datos.produccion` queda instalado sen permisos ata que se abre. Antes, aceptar un `.lua` concedíaos todos.
 - **Arranxo:** ao actualizar un formulario co seu `.lua` novo, os módulos marcados non se instalaban.
 - **O deseñador non medra:** «Editor propio» só sae se hai algún módulo instalado que poida selo.
+
+### Fase 4 — sumar con condición e números en letra
+- **`suma_se(columna, columna, "valor")`** compara co valor estable da opción, así que dá o mesmo nos catro idiomas. Un texto que non está entre as opcións é un erro ao deseñar, non un cero calado.
+- **`letras(n[, "euros"][, lingua])` e `maiusculas(…)`** só en campos e columnas de texto. Descartado un tipo de campo novo: abonda con que un texto poida levar fórmula, e no deseñador só se ve un «Calcular…» discreto.
+- **As contas e as letras do documento fainas Go.** No formulario de Roque con idiomas xa non dependen do módulo: énchense soas.
+- **Lingua das letras:** a fixada na fórmula; se non, a do documento.
+- **Capacidades `suma_se` e `letras`:** unha Lúa antiga rexeita o formulario cunha mensaxe clara.
+- **Arranxo:** ao cambiar o idioma da interface, os valores calculados na pantalla quedaban no anterior.
