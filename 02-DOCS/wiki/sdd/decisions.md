@@ -529,3 +529,4 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Efectos nos documentos que xa había:** os negativos van entre parénteses nas fórmulas; en inglés, punto decimal; os gráficos de liñas con moitos puntos saltan etiquetas.
 - **O botón vai na barra da esquerda, debaixo de Módulos** (petición do usuario: na lista de proxectos tiña demasiado protagonismo). Sen texto; o nome sae ao pasar por riba.
 - **Debuxos da IA en LaTeX:** van soltos no texto, entre `\begin{tikzpicture}` e `\end{tikzpicture}`. Descartado un bloque con comiñas dentro da resposta: partiría o cadro que se copia. Lúa revísaos antes: fóra o que le ficheiros, chama a programas ou define ordes.
+- **Un esquema en cada exercicio que o admita:** a petición pídeo por defecto, cos datos e un «?» no que se busca, nunca coa solución. Onde non achega nada (unha ecuación solta, gramática), non se pon. O modelo da petición xa leva un debuxo, porque a IA imita o modelo.
