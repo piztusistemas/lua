@@ -498,3 +498,8 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **Lingua das letras:** a fixada na fórmula; se non, a do documento.
 - **Capacidades `suma_se` e `letras`:** unha Lúa antiga rexeita o formulario cunha mensaxe clara.
 - **Arranxo:** ao cambiar o idioma da interface, os valores calculados na pantalla quedaban no anterior.
+
+### Fase 5 — subcapítulos e datos compartidos (só estudo)
+- **Spec:** [datos-compartidos](specs/datos-compartidos.md), en estado de proposta. Sen código.
+- **Recomendación para a fondura:** táboa plana cunha columna «pai» e a lista `fillos.<columna>`. Descartado subir o límite de niveis (fondura fixa, editor ilexible) e unha táboa recursiva (obriga a cambiar todo o que percorre o esquema).
+- **Recomendación para os catálogos:** o documento garda copia das filas usadas coa súa orixe, e nunca cambia só.
