@@ -18,6 +18,7 @@ topic: index
 | Spec: Trasladar — un só sitio para exportar e importar (clarified) | [sdd/specs/trasladar.md](sdd/specs/trasladar.md) |
 | Spec: proxectos de exemplo na Lúa web (planned) | [sdd/specs/exemplos-web.md](sdd/specs/exemplos-web.md) |
 | Spec: formularios avanzados e módulos abertos (clarified, P0 feito) | [sdd/specs/formularios-avanzados.md](sdd/specs/formularios-avanzados.md) · [plan](sdd/plans/formularios-avanzados.md) |
+| Spec: ferramentas profesionais con moita información (approved) | [sdd/specs/ferramentas-profesionais.md](sdd/specs/ferramentas-profesionais.md) |
 | Spec: calculadora ao estilo de CalcMe, con Maxima e Python (approved) | [sdd/specs/calculadora.md](sdd/specs/calculadora.md) · [plan](sdd/plans/calculadora.md) |
 | Spec: calculadora con deseño propio (approved in autopilot) | [sdd/specs/calculadora-deseno.md](sdd/specs/calculadora-deseno.md) |
 | Spec: calculadora con variantes, PDF de alumno e profesor, paso a problemas (approved in autopilot) | [sdd/specs/calculadora-variantes.md](sdd/specs/calculadora-variantes.md) · [progreso](sdd/progress/calculadora-v2.md) · [verificación](sdd/verifications/calculadora-v2-2026-12-08.md) |

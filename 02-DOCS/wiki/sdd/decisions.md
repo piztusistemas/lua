@@ -467,3 +467,11 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 ### Fase 0 — o editor de columnas perdía cambios
 - **Causa real:** «+ Engadir columna», mover e quitar escribían a lista de cando se pintou a reixa. Non era a sincronización das tubaxes nin o cambio de tipo.
 - **Arranxo:** esas accións len as columnas no momento do clic. Tamén se repintan as pestanas Informes, Formulario e Probar cando a IA cambia o borrador (mesmo tipo de perda).
+
+### Fase 1 — idiomas dentro do formulario
+- **Formato:** `idioma` (o base), `traducions` (`idioma → ruta → texto`) e `idiomaDocumento`. As rutas levan ids, non posicións: reordenar campos non rompe nada. Descartado meter as traducións en cada campo: habería que tocar todos os tipos e o esquema base cambiaría.
+- **O valor dunha opción non se traduce:** o texto de `opcions` é o valor estable que se garda e se compara; tradúcese só como se le. Se un dato antigo trae a opción traducida («Labour»), lese como o seu valor; ao disco non se toca nada.
+- **Lingua do documento:** nun formulario con idiomas manda a da interface (babel, data e decimais), salvo que o formulario fixe outra ou pida detectala polo contido. Nun formulario sen idiomas, todo segue coma antes: detéctase polo contido. Así os exercicios non cambian.
+- **A copia traducida só existe para amosar ou xerar.** Nunca se garda.
+- **Web:** só se descarga o dicionario do idioma en uso, o wasm leva só os textos do Go e a Calculadora descárgase ao abrila. Descarga inicial: 8.321.572 → 7.696.472 bytes (−7,5 %).
+- **Queda fóra:** varios erros de validación do deseñador seguen só en galego.
