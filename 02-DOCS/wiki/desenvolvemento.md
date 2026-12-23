@@ -54,6 +54,9 @@ cd lua/lua/frontend && npm test               # vitest
 
 ## Compilar
 
+Versión web (páxina estática, WebAssembly): `cd lua/lua && make web` e
+`make serve`. A primeira vez compila Maxima con Docker (`make maxima-web`, 30-60 min). Detalles e despregamento en [`lua/lua/web/README.md`](../../lua/lua/web/README.md).
+
 ```bash
 cd lua/lua && task build                      # build/bin/ da plataforma actual
 cd lua/lua && task darwin:package:universal   # lua.app universal (arm64 + amd64)
@@ -98,3 +101,4 @@ beta non compila en Debian 12.
 | Un adaptador común non compila noutra plataforma | Símbolo só definido nunha etiqueta de build | Dar tamén o caso baleiro nas outras (`edicion/doc.go`) |
 | O instalador de Windows deixa de pedir administrador | `wails3 task common:update:build-assets` reescribe `build/windows/wails.exe.manifest` con `asInvoker` | Volver poñer `requireAdministrator` (o ficheiro avisa) |
 | O instalador instala un Lúa vello | Compilouse con `task` directamente e `files/` quedou dunha compilación anterior | Usar sempre `make build`; `version_test.go` falla se a versión embebida non é a de `lua/lua/VERSION` |
+| No PDF desaparece o punto decimal das fórmulas (`$12.75$` → «1275») | babel-galician con `shorthands=off` deixa o «.» activo en modo matemático | `latex.BabelLine` restaura o «.» co código que gardou babel (2026-10-17) |
