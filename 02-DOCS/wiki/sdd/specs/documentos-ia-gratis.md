@@ -192,3 +192,4 @@ O docente fai o documento unha vez e repárteo. O alumnado ábreo en Lúa sen us
 - **2026-12-23** — Petición do usuario: os exercicios levan un esquema sinxelo do enunciado sempre que axude, sen pedilo. Os exemplos de «Usar un exemplo» son máis completos e piden debuxos.
 - **2026-12-23** — Petición do usuario: o botón pasa ao comezo da barra de arriba, co texto «Crear con IA». Sen proxectos, as tres tarxetas saen no inicio. No paso 3 vense os catro chats e a petición enteira («Ver o texto»).
 - **2026-12-23** — Petición do usuario: o informe pregunta a páxina, os datos e que comprobar ([detalle](../../ftd/informe-tres-preguntas.md)). Substitúe o paso que empezaba por pegar a táboa.
+- **2026-12-23** — Petición do usuario: o exemplo do informe xa non trae unha táboa (só enche as tres preguntas) e Grok súmase aos chats.
