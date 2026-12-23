@@ -29,4 +29,6 @@ Petición do usuario: a pantalla do informe tiña que preguntar de que páxina s
 - [x] Respostas reais: con datosclima.es, catro de catro sen datos inventados e cos pasos; con Wikipedia, unha trouxo os 21 anos e a outra pediu a táboa — `testdata/ia/informes`.
 - [x] Camiño enteiro no navegador co caso de Vimianzo, ata o documento; PDF de 4 páxinas revisado.
 - [x] Go: 593 pasan, 5 saltan. Vitest: 1083 pasan.
-- [ ] Sen probar: ChatGPT, Gemini e DeepSeek; escritorio.
+- [x] ChatGPT, probado polo usuario co exemplo: non chega aos datos de datosclima.es. Se se quitou a táboa do exemplo, Lúa ofrécea — `crear.test.js`.
+- [ ] Sen probar: Gemini e DeepSeek; escritorio.
+- [ ] Pendente de decidir: ter en Lúa as táboas de datosclima.es, para non copialas a man.
