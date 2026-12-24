@@ -548,6 +548,6 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **As condicións avalíanse sempre en Go** e só valen con rangos escritos en cifras. Se non hai números que as cumpran, dise; non se ignoran.
 - **Folla resolta:** `\sesolucion{resolta}{baleira}` e `{solucion}` (1 ou 0). Resólvense antes de calcular, así que os números son os mesmos nas dúas follas.
 - **`?abrir=` nunca importa só:** abre «Importar» e di de que sitio vén. Por defecto entra á parte, aínda que xa se use ese formulario: quen abre unha ligazón quere ver esa folla.
-- **Varios PDF** non importa nada nin pisa ficheiros. Os `.lua` doutro equipo calculan no motor illado.
+- **Imprimir .lua a .pdf** non importa nada nin pisa ficheiros. Os `.lua` doutro equipo calculan no motor illado.
 - **`____` é un oco para escribir,** non unha negriña baleira. Antes desaparecía do PDF.
 - **Detalle:** [melloras-follas](../ftd/melloras-follas.md).

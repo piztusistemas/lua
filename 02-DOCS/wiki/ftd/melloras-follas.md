@@ -22,7 +22,7 @@ Petición do usuario, despois de facer 38 follas: erros de LaTeX visibles (o má
 | Condicións: `levadas`, `prestadas`, `exacta`, `distintos` | `edicion/calculo/condicions.go`, `problemas.js` |
 | Folla resolta e «Sen repetir» | `formulario_solucion.go`, `formulario_copias.go` |
 | Abrir desde unha ligazón | `trasladar/ligazon.js`; uso en `web/README.md` |
-| Varios PDF | `lote_pdf.go`, `trasladar/lote.js` |
+| Imprimir .lua a .pdf | `lote_pdf.go`, `trasladar/lote.js` |
 | Copias de máis dunha páxina | `formulario_copias.go` |
 | Chaves | «Como funciona e atallos» do campo Problemas |
 
@@ -32,7 +32,7 @@ Petición do usuario, despois de facer 38 follas: erros de LaTeX visibles (o má
 - [x] Condicións e «Sen repetir» — `exacto_test.go`, `sinxelo_test.go`, `problemas-contrato.test.js`; visto no navegador (16 + 97).
 - [x] A mesma folla, baleira e resolta, cos mesmos números — `TestFollaResolta`; visto no navegador.
 - [x] `?abrir=` baixa, di de onde vén e agarda polo usuario — `ligazon.test.js`, `trasladar.test.js`; visto no navegador.
-- [x] Varios PDF — `TestLotePDF`, `lote.test.js`; no navegador, 3 ficheiros e as súas resoltas en 26 s.
+- [x] Imprimir .lua a .pdf — `TestLotePDF`, `lote.test.js`; no navegador, 3 ficheiros e as súas resoltas en 26 s.
 - [x] Aviso de copias longas — `TestAvisoCopias`, `copias longas`.
 - [x] Os exemplos da axuda son o que fai o motor — `TestAxudaDasChaves`.
 - [x] Atopado de paso e arranxado: `____` desaparecía do PDF; `{2*a}` sen contas saía «2a».
