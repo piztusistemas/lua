@@ -541,3 +541,13 @@ Why        — Non se debilita un test para avanzar, e cada commit queda verde.
 - **«Crear con IA» ten altura fixa** e só se despraza o contido: cunha altura mínima, o gráfico dos datos aínda movía os botóns.
 - **O Rexistro** sae con erros ou avisos. Velo sempre é unha opción do equipo (`localStorage`), non dos proxectos.
 - **Verificación:** [interface-primeira-vez](verifications/interface-primeira-vez-2026-12-23.md).
+
+## 2026-12-24 — Oito melloras para facer follas
+- **Un erro de LaTeX para a xeración,** di campo e liña e suxire `\newcommand`. «Xerar igualmente» mantén o de antes: hai documentos nos que ese código impreso non molesta. Unha ruta de Windows non para.
+- **As contas sinxelas van en Go, con números exactos.** Só se a conta enteira se entende; se non, vai a Maxima coma sempre. Os números ao chou son os mesmos ca con Maxima, para que unha semente vella dea a mesma folla.
+- **As condicións avalíanse sempre en Go** e só valen con rangos escritos en cifras. Se non hai números que as cumpran, dise; non se ignoran.
+- **Folla resolta:** `\sesolucion{resolta}{baleira}` e `{solucion}` (1 ou 0). Resólvense antes de calcular, así que os números son os mesmos nas dúas follas.
+- **`?abrir=` nunca importa só:** abre «Importar» e di de que sitio vén. Por defecto entra á parte, aínda que xa se use ese formulario: quen abre unha ligazón quere ver esa folla.
+- **Varios PDF** non importa nada nin pisa ficheiros. Os `.lua` doutro equipo calculan no motor illado.
+- **`____` é un oco para escribir,** non unha negriña baleira. Antes desaparecía do PDF.
+- **Detalle:** [melloras-follas](../ftd/melloras-follas.md).
